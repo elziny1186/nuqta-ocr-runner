@@ -1,10 +1,24 @@
 #!/usr/bin/env python3
 """Nuqta OCR runner for Al-Waseet (public source: archive.org item 9_20250410).
-usage: runner.py VOL START END DEST   (DEST = wip | incoming)
+usage: runner.py VOL START END DEST [SLICE]
+  DEST  = wip (backup under wip/) or incoming (loader path)
+  SLICE = pages per pushed file (default 40)
+
+Behaviour:
+- resume: pages already present in the repo for this volume are skipped
+- append-only: every SLICE pages the finished pages are pushed as their own file,
+  so a job killed at the 6-hour cap loses at most SLICE pages
+- a failed (empty) page or a page rejected by the quality gate never blocks the rest
+  of the range: it goes into the -dropped.json sidecar next to the slice file
+- the quality gate (gate.py) is applied here, same thresholds as the local producer
+- final verification pass: every page of the range present exactly once, full schema,
+  no empty text
+
 Settings: 300 dpi render scaled to 2.4 MP, -c 8192, --image-max-tokens 4096, -n 2048, --jinja, temp 0.
 Output rows pushed to a private repo with a token from the LAWVEC_PAT env var (never printed)."""
-import os, re, sys, json, time, math, base64, subprocess, urllib.parse
+import os, re, sys, json, time, math, glob, base64, subprocess, urllib.parse
 from PIL import Image, ImageStat
+from gate import gate
 PDFS = {1: '1-نظرية-اللتزام-بوجه-عام-مصادر-الإلتزام (1).pdf',
         2: '2-نظرية-الإلتزام-بوجه-عام-الإثبات-آثار-الإلتزام.pdf',
         3: '3-نظرية-الإلتزام-بوجه-عام-الأوصاف-،-الحوالة-،-الإنقضاء.pdf'}
@@ -13,7 +27,11 @@ MTMD = 'llama.cpp/build/bin/llama-mtmd-cli'
 MODEL = 'models/nuqta-ocr-0.8b-Q4_K_M.gguf'; MMPROJ = 'models/nuqta-ocr-0.8b-mmproj-f16.gguf'
 REPO = 'elziny1186/lawvec-data-backup'
 vol, a, b, dest = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+SLICE = int(sys.argv[5]) if len(sys.argv) > 5 else 40
+if dest not in ('wip', 'incoming'): sys.exit('dest must be wip or incoming')
 W = '/tmp/w'; os.makedirs(W, exist_ok=True)
+OUT = f'incoming/ocr' if dest == 'incoming' else 'wip'
+PREFIX = f'waseet-v{vol:02d}p1' if dest == 'incoming' else f'waseet-actions-v{vol:02d}p1'
 def log(*x): print(time.strftime('%H:%M:%S'), *x, flush=True)
 
 def git(*args, check=True):
@@ -37,10 +55,10 @@ if not os.path.exists(pdf):
     url = 'https://archive.org/download/9_20250410/' + urllib.parse.quote(PDFS[vol])
     subprocess.run(['curl', '-sL', '--retry', '5', '-o', pdf, url], check=True)
 npages = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout).group(1))
-b = min(b, npages); log('pdf pages', npages, 'range', a, b)
+b = min(b, npages); log('pdf pages', npages, 'range', a, b, 'slice', SLICE)
 
 def clean(t):
-    t = re.sub(r'(?s)<think>.*?</think>', '', t).replace('<think>', '').replace('</think>', '').strip()
+    t = re.sub(r'(?s) thinking.*?</think>', '', t).replace(' thinking', '').replace('</think>', '').strip()
     return re.sub(r'^(\s*---+\s*\n)+', '', t).strip()
 
 def ocr(p):
@@ -69,32 +87,109 @@ def row(p, s):
     return {'source': 'archive.org', 'persona': 'sanhouri', 'jur': 'eg', 'type': 'book', 'title': f'الوسيط في شرح القانون المدني - ج{vol}', 'item': '9_20250410', 'volume': vol, 'part': 1, 'seq': vol,
             'source_url': 'https://archive.org/download/9_20250410/' + urllib.parse.quote(PDFS[vol]), 'page': p, 'ocr': 'nuqta', 'file': urllib.parse.quote(PDFS[vol]), 'text': s}
 
-def push(path, rows):
-    fn = f'{W}/repo/{path}'; os.makedirs(os.path.dirname(fn), exist_ok=True)
+DEST_GLOBS = ([f'incoming/ocr/waseet-v{vol:02d}p1-*.jsonl'] if dest == 'incoming'
+              else [f'wip/waseet-actions-v{vol:02d}p1-*.jsonl', f'wip/waseet-v{vol:02d}p1-*.jsonl'])
+
+def existing_pages():
+    """pages already pushed for this volume to THIS destination family.
+    Scoped to the destination on purpose: pages sitting in wip/ must not stop the
+    real incoming/ocr run from producing them, because the loader ignores wip/."""
+    seen = set()
+    for pat in DEST_GLOBS:
+        for f in glob.glob(f'{W}/repo/' + pat):
+            try:
+                for line in open(f, encoding='utf-8'):
+                    line = line.strip()
+                    if line: seen.add(int(json.loads(line)['page']))
+            except Exception as e:
+                log('WARN unreadable', os.path.basename(f), e)
+    return seen
+
+def push(path, rows, dropped):
+    fn = f'{W}/repo/{path}'
+    if os.path.exists(fn):                      # never rewrite a pushed file
+        path = path.replace('.jsonl', f'-retry{int(time.time())}.jsonl'); fn = f'{W}/repo/{path}'
+    os.makedirs(os.path.dirname(fn), exist_ok=True)
     with open(fn, 'w', encoding='utf-8') as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + '\n')
-    git('add', path); git('commit', '-qm', f'nuqta actions v{vol:02d} {os.path.basename(path)}')
+    side = re.sub(r'\.jsonl$', '-dropped.json', path)
+    sf = f'{W}/repo/{side}'
+    with open(sf, 'w', encoding='utf-8') as f:
+        json.dump({'volume': vol, 'part': 1, 'seq': vol, 'file': PDFS[vol],
+                   'dropped_count': len(dropped), 'pages': dropped}, f, ensure_ascii=False, indent=1)
+    git('add', path, side); git('commit', '-qm', f'nuqta actions v{vol:02d} {os.path.basename(path)}')
     for i in range(8):
         git('pull', '-q', '--rebase')
         r = git('push', '-q')
         if r.returncode == 0:
             git('fetch', '-q')
             if int(git('rev-list', '--count', '@{u}..HEAD').stdout.strip() or 0) == 0:
-                log('pushed+confirmed', path, git('rev-parse', '--short', 'HEAD').stdout.strip()); return True
+                log('pushed+confirmed', path, git('rev-parse', '--short', 'HEAD').stdout.strip()); return path
         time.sleep(10 + 3 * i)
-    log('PUSH FAILED', path); return False
+    log('PUSH FAILED', path); return None
 
-rows = []; failed = []; t0 = time.time(); done = 0; lastflush = a - 1
+seen = existing_pages()
+if seen: log('resume: pages already in repo for vol', vol, len(seen))
+rows, dropped = [], []
+chunk_start = None
+t0 = time.time(); done = 0; skipped = 0; pushed = []
+def flush(last):
+    global rows, dropped, chunk_start
+    if not rows and not dropped: chunk_start = None; return
+    start = chunk_start
+    name = f'{OUT}/{PREFIX}-p{start}-{last}.jsonl'
+    got = push(name, rows, dropped)
+    if got: pushed.append(got)
+    rows, dropped, chunk_start = [], [], None
+
 for p in range(a, b + 1):
+    if p in seen:
+        skipped += 1; continue
+    if chunk_start is None: chunk_start = p
     t = time.time()
     s, blank = ocr(p)
-    if s is None: failed.append(p)
-    elif s: rows.append(row(p, s))
-    done += 1; log(f'page {p} {time.time()-t:.0f}s chars={len(s or "")} blank={blank}')
-    if dest == 'wip' and done % 40 == 0 and not failed:
-        push(f'wip/waseet-actions-v{vol:02d}p1-p{lastflush+1}-{p}.jsonl', [r for r in rows if r['page'] > lastflush]); lastflush = p
+    if s is None:
+        dropped.append({'volume': vol, 'part': 1, 'seq': vol, 'file': PDFS[vol], 'page': p, 'pdf_page': p,
+                        'reason': 'failed_empty', 'excerpt': ''})
+    elif s:
+        ok, why, m = gate(s)
+        if ok: rows.append(row(p, s))
+        else:
+            dropped.append({'volume': vol, 'part': 1, 'seq': vol, 'file': PDFS[vol], 'page': p, 'pdf_page': p,
+                            'reason': why, 'excerpt': s[:120],
+                            'metrics': {'arabic_ratio': round(m['arabic_ratio'], 4), 'short_token_ratio': round(m['short_ratio'], 4),
+                                        'repeat_run_ratio': round(m['repeat_ratio'], 4), 'diacritic_ratio': round(m['diacritic_ratio'], 4),
+                                        'rare_cp_ratio': round(m['rare_ratio'], 4), 'qmark_ratio': round(m['qmark_ratio'], 4), 'chars': m['chars']}})
+    else:
+        dropped.append({'volume': vol, 'part': 1, 'seq': vol, 'file': PDFS[vol], 'page': p, 'pdf_page': p,
+                        'reason': 'blank_scan', 'excerpt': ''})
+    done += 1
+    log(f'page {p} {time.time()-t:.0f}s chars={len(s or "")} blank={blank} kept={len(rows)} dropped={len(dropped)}')
+    if len(rows) + len(dropped) >= SLICE: flush(p)
+flush(b)
+
 total = time.time() - t0
-log(f'DONE pages={done} total={total:.0f}s avg={total/max(done,1):.1f}s/page failed={failed}')
-if not failed:
-    path = (f'wip/waseet-actions-v{vol:02d}p1-p{a}-{b}.jsonl' if dest == 'wip' else f'incoming/ocr/waseet-v{vol:02d}p1-p{a}-{b}.jsonl')
-    push(path, rows)
+log(f'DONE pages={done} skipped={skipped} total={total:.0f}s avg={total/max(done,1):.1f}s/page pushed={len(pushed)}')
+
+# verification pass: every page of the range present exactly once, full schema, non-empty text
+FIELDS = ('source', 'persona', 'jur', 'type', 'title', 'item', 'volume', 'part', 'seq', 'source_url', 'page', 'ocr', 'file', 'text')
+git('pull', '-q', '--rebase')
+seen2 = {}
+bad = []
+for f in [g for pat in DEST_GLOBS for g in sorted(glob.glob(f'{W}/repo/' + pat))]:
+    if not f.endswith('.jsonl'): continue
+    for line in open(f, encoding='utf-8'):
+        line = line.strip()
+        if not line: continue
+        try: r = json.loads(line)
+        except Exception: bad.append((os.path.basename(f), 'unparseable')); continue
+        if any(k not in r for k in FIELDS): bad.append((os.path.basename(f), f'missing fields page {r.get("page")}'))
+        if not str(r.get('text', '')).strip(): bad.append((os.path.basename(f), f'empty text page {r.get("page")}'))
+        seen2[r['page']] = seen2.get(r['page'], 0) + 1
+missing = [p for p in range(a, b + 1) if p not in seen2]
+dupes = [p for p, c in seen2.items() if c > 1 and a <= p <= b]
+log(f'VERIFY range={a}-{b} present={len([p for p in range(a,b+1) if p in seen2])} missing={len(missing)} duplicates={len(dupes)} schema_errors={len(bad)}')
+if missing: log('VERIFY missing pages', missing[:50])
+if dupes: log('VERIFY duplicate pages', sorted(dupes)[:50])
+if bad: log('VERIFY schema errors', bad[:20])
+log('VERIFY ' + ('OK' if not missing and not bad else 'ATTENTION'))
