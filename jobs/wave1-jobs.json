@@ -1,0 +1,88 @@
+{
+ "_note": "URL convention: every source_url is exactly as the site serves it. archive.org and egyls hand out percent-encoded URLs, so those appear encoded; hamdykhalifa.com serves raw Arabic filenames, so those appear raw. That is the convention, not a bug. Rows are one per PDF page, full text, never chunked.",
+ "jobs": [
+  {
+   "id": "waseet-v04-a",
+   "source": "waseet",
+   "source_url": "https://archive.org/download/9_20250410/4-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA%D9%82%D8%B9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%B9.pdf",
+   "title": "الوسيط في شرح القانون المدني - ج4",
+   "volume": 4,
+   "part": 1,
+   "seq": 4,
+   "pages": "1-223",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "waseet-v04p1"
+  },
+  {
+   "id": "waseet-v04-b",
+   "source": "waseet",
+   "source_url": "https://archive.org/download/9_20250410/4-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA%D9%82%D8%B9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%B9.pdf",
+   "title": "الوسيط في شرح القانون المدني - ج4",
+   "volume": 4,
+   "part": 1,
+   "seq": 4,
+   "pages": "224-446",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "waseet-v04p1"
+  },
+  {
+   "id": "waseet-v04-c",
+   "source": "waseet",
+   "source_url": "https://archive.org/download/9_20250410/4-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA%D9%82%D8%B9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%B9.pdf",
+   "title": "الوسيط في شرح القانون المدني - ج4",
+   "volume": 4,
+   "part": 1,
+   "seq": 4,
+   "pages": "447-669",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "waseet-v04p1"
+  },
+  {
+   "id": "waseet-v04-d",
+   "source": "waseet",
+   "source_url": "https://archive.org/download/9_20250410/4-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA%D9%82%D8%B9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%B9.pdf",
+   "title": "الوسيط في شرح القانون المدني - ج4",
+   "volume": 4,
+   "part": 1,
+   "seq": 4,
+   "pages": "670-893",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "waseet-v04p1"
+  },
+  {
+   "id": "memo-a",
+   "source": "memoranda",
+   "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-5ص-24-.pdf",
+   "title": "مذكرة طعن بالنقض “رد وبـطـلان”",
+   "pages": "1-24",
+   "type": "memorandum",
+   "dest": "memoranda",
+   "prefix": "memo-a"
+  },
+  {
+   "id": "memo-b",
+   "source": "memoranda",
+   "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/08/مذكرة-جنائي-امام-دائرة-جنح.pdf",
+   "title": "مذكرة جنائي امام دائرة جنح",
+   "pages": "1-24",
+   "type": "memorandum",
+   "dest": "memoranda",
+   "prefix": "memo-b"
+  },
+  {
+   "id": "khalifa-v1-p1",
+   "source": "egyls",
+   "persona": "khalifa",
+   "source_url": "https://egyls.com/wp-content/uploads/2020/08/%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%B7%D8%B9%D9%86-%D8%A8%D8%A7%D9%84%D9%86%D9%82%D8%B6-%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D8%A6%D9%8A-38.pdf",
+   "title": "مذكرات بأسباب الطعن بالنقض الجنائي - الجزء 1",
+   "pages": "1-135",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "khalifa-j1p1"
+  }
+ ]
+}
