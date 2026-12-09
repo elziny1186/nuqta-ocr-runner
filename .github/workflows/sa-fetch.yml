@@ -24,7 +24,7 @@ on:
     inputs:
       minutes:
         description: 'Crawl minutes for this run'
-        default: '55'
+        default: '240'
       resume:
         description: 'Set to 1 to resume collection after two blocked nights. Manual runs only.'
         default: '0'
@@ -36,7 +36,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # 55-minute budget plus checkout and commit
+    timeout-minutes: 300   # 240-minute budget plus checkout and commit
     steps:
       - name: Check out the private data repo on the fetch branch
         uses: actions/checkout@v4
@@ -53,4 +53,4 @@ jobs:
         env:
           SA_BRANCH: sa-public
           SA_RESUME: ${{ inputs.resume || '0' }}
-        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 55 }}"
+        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 240 }}"
