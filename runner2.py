@@ -41,6 +41,20 @@ ONLY = sys.argv[3] if len(sys.argv) > 3 else None
 if ONLY: jobs = [j for j in jobs if j['id'] == ONLY]
 if not jobs: sys.exit('no jobs selected')
 
+def units(spec):
+    """A job spec may carry a docs list instead of a single document. Each document
+    becomes its own unit with its own id and prefix, so slices, resume and verification
+    stay per document while one runner pays the startup cost for a whole group."""
+    if 'docs' not in spec:
+        yield spec; return
+    base = {k: v for k, v in spec.items() if k != 'docs'}
+    for i, doc in enumerate(spec['docs'], 1):
+        s = dict(base); s.update(doc)
+        s['id'] = f"{spec['id']}-d{i}"
+        if base.get('prefix'): s['prefix'] = f"{base['prefix']}-d{i}"
+        yield s
+FLAT = [u for job in jobs for u in units(job)]
+
 def log(*x): print(time.strftime('%H:%M:%S'), *x, flush=True)
 
 def git(*args, check=True):
@@ -183,7 +197,7 @@ def push(path, rows, dropped, note=None):
 seen, docs = existing_points()
 log('resume index', len(seen), 'points,', len(docs), 'documents')
 
-for spec in jobs:
+for spec in FLAT:
     jid = spec['id']
     pages = page_numbers(spec)
     todo = [p for p in pages if (spec['source_url'], p) not in seen]
@@ -240,7 +254,7 @@ for f in glob.glob(f'{W}/repo/incoming/**/*.jsonl', recursive=True):
         if any(k not in r for k in FIELDS): bad.append((os.path.basename(f), f'missing fields page {r.get("page")}'))
         if not str(r.get('text', '')).strip(): bad.append((os.path.basename(f), f'empty text page {r.get("page")}'))
         seen2[(r.get('source_url'), r.get('page'))] = seen2.get((r.get('source_url'), r.get('page')), 0) + 1
-for spec in jobs:
+for spec in FLAT:
     miss = [p for p in page_numbers(spec) if (spec['source_url'], p) not in seen2]
     log(f"VERIFY {spec['id']} expected={len(page_numbers(spec))} missing={len(miss)} {miss[:20]}")
 log('VERIFY schema_errors', len(bad), bad[:10])
