@@ -1,0 +1,1470 @@
+{
+ "_note": "رجائي عطية, من حصاد المحاماة, 207 per-case PDFs from egyls.com, 24 volumes, 10,714 pages measured by pdfinfo. Whole documents packed first-fit up to 255 pages per job.",
+ "jobs": [
+  {
+   "id": "attia-01",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-01",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية الأولى",
+     "pages": "1-175"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-13.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية الخامسة",
+     "pages": "1-80"
+    }
+   ]
+  },
+  {
+   "id": "attia-02",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-02",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الأولى",
+     "pages": "1-138"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-محول-2.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية الأولى",
+     "pages": "1-117"
+    }
+   ]
+  },
+  {
+   "id": "attia-03",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-03",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية الأولى",
+     "pages": "1-131"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الواحد والعشرون — القضية الثالثة",
+     "pages": "1-121"
+    }
+   ]
+  },
+  {
+   "id": "attia-04",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-04",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-محول-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني والعشرون — القضية السابعة",
+     "pages": "1-127"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-محول-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية السادسة",
+     "pages": "1-126"
+    }
+   ]
+  },
+  {
+   "id": "attia-05",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-05",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-converted.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع عشر — القضية العاشرة",
+     "pages": "1-118"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-محول-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية السادسة",
+     "pages": "1-114"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1-11.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية الثالثة عشر",
+     "pages": "1-23"
+    }
+   ]
+  },
+  {
+   "id": "attia-06",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-06",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-محول-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الواحد والعشرون — القضية الخامسة",
+     "pages": "1-111"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية الثانية",
+     "pages": "1-108"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/09/01-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الأول — القضية السابعة",
+     "pages": "1-36"
+    }
+   ]
+  },
+  {
+   "id": "attia-07",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-07",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-محول-1.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية السادسة",
+     "pages": "1-107"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية الثالثة",
+     "pages": "1-104"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-8.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن عشر — القضية التاسعة",
+     "pages": "1-44"
+    }
+   ]
+  },
+  {
+   "id": "attia-08",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-08",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية الأولى",
+     "pages": "1-102"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/09/01-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الأول — القضية الثانية",
+     "pages": "1-101"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن عشر — القضية الثالثة",
+     "pages": "1-52"
+    }
+   ]
+  },
+  {
+   "id": "attia-09",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-09",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السادس.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية الأولى",
+     "pages": "1-99"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/01.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية العاشرة",
+     "pages": "1-98"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن عشر — القضية الثانية",
+     "pages": "1-58"
+    }
+   ]
+  },
+  {
+   "id": "attia-10",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-10",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-13.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية الرابعة",
+     "pages": "1-98"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/06/0.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع والعشرون — القضية الخامسة",
+     "pages": "1-96"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-13.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني والعشرون — القضية السادسة",
+     "pages": "1-61"
+    }
+   ]
+  },
+  {
+   "id": "attia-11",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-11",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية الثامنة",
+     "pages": "1-95"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-22.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع والعشرون — القضية الثانية",
+     "pages": "1-95"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-1.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية الثانية",
+     "pages": "1-65"
+    }
+   ]
+  },
+  {
+   "id": "attia-12",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-12",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-5.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية الثامنة",
+     "pages": "1-94"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-21.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع والعشرون — القضية الأولى",
+     "pages": "1-94"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية الثالثة",
+     "pages": "1-66"
+    }
+   ]
+  },
+  {
+   "id": "attia-13",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-13",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-23.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع والعشرون — القضية الثالثة",
+     "pages": "1-92"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/01-2.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع عشر — القضية الثالثة",
+     "pages": "1-90"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/01.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني والعشرون — القضية الرابعة",
+     "pages": "1-72"
+    }
+   ]
+  },
+  {
+   "id": "attia-14",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-14",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/كتاب-من-حصاد-المحاماة-ـ-المجلد-السادس_099.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية الأولى",
+     "pages": "1-88"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/09/01.pdf",
+     "title": "من حصاد المحاماة — المجلد الأول — القضية الأولى",
+     "pages": "1-86"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/فهرس-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية الثالثة",
+     "pages": "1-81"
+    }
+   ]
+  },
+  {
+   "id": "attia-15",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-15",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-2.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية الرابعة",
+     "pages": "1-86"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-9.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني والعشرون — القضية الأولى",
+     "pages": "1-86"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/01-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث والعشرون — القضية الثانية",
+     "pages": "1-82"
+    }
+   ]
+  },
+  {
+   "id": "attia-16",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-16",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الواحد والعشرون — القضية الأولى",
+     "pages": "1-86"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-18.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع عشر — القضية الأولى",
+     "pages": "1-81"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/01-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث والعشرون — القضية الثامنة",
+     "pages": "1-78"
+    }
+   ]
+  },
+  {
+   "id": "attia-17",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-17",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-11.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني والعشرون — القضية الثالثة",
+     "pages": "1-78"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-1.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية السابعة",
+     "pages": "1-76"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-6.pdf",
+     "title": "من حصاد المحاماة — المجلد الواحد والعشرون — القضية الرابعة",
+     "pages": "1-76"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-8.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية العاشرة",
+     "pages": "1-25"
+    }
+   ]
+  },
+  {
+   "id": "attia-18",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-18",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الواحد والعشرون — القضية السادسة",
+     "pages": "1-74"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-14.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية الخامسة",
+     "pages": "1-72"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية الأولى",
+     "pages": "1-72"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-10.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية الثانية",
+     "pages": "1-37"
+    }
+   ]
+  },
+  {
+   "id": "attia-19",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-19",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/06/0-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع والعشرون — القضية السادسة",
+     "pages": "1-71"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-الساسد-3.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية السابعة",
+     "pages": "1-70"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية السادسة",
+     "pages": "1-70"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/011-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية الثانية عشرة",
+     "pages": "1-44"
+    }
+   ]
+  },
+  {
+   "id": "attia-20",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-20",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/09/011.pdf",
+     "title": "من حصاد المحاماة — المجلد الأول — القضية الثامنة",
+     "pages": "1-68"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-7.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية العاشرة",
+     "pages": "1-68"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-24.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع والعشرون — القضية الرابعة",
+     "pages": "1-66"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-16.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث والعشرون — القضية الثالثة",
+     "pages": "1-53"
+    }
+   ]
+  },
+  {
+   "id": "attia-21",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-21",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-5.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية العاشرة",
+     "pages": "1-66"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-15.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية الخامسة",
+     "pages": "1-65"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-11.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية الأولى",
+     "pages": "1-64"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-16.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية التاسعة",
+     "pages": "1-59"
+    }
+   ]
+  },
+  {
+   "id": "attia-22",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-22",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-14.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية السابعة",
+     "pages": "1-64"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-2.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية الثامنة",
+     "pages": "1-64"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-8.pdf",
+     "title": "من حصاد المحاماة — المجلد الواحد والعشرون — القضية السابعة",
+     "pages": "1-64"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية الرابعة",
+     "pages": "1-63"
+    }
+   ]
+  },
+  {
+   "id": "attia-23",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-23",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-11.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية الثانية",
+     "pages": "1-63"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-9.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية الثالثة عشر",
+     "pages": "1-62"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-13.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية الرابعة",
+     "pages": "1-62"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية الأولى",
+     "pages": "1-61"
+    }
+   ]
+  },
+  {
+   "id": "attia-24",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-24",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-16.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية الثانية",
+     "pages": "1-59"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-5.pdf",
+     "title": "من حصاد المحاماة — المجلد الواحد والعشرون — القضية الثانية",
+     "pages": "1-59"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-8.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية الحادية عشرة",
+     "pages": "1-58"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-5.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية السابعة",
+     "pages": "1-57"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/فهرس-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية السادسة",
+     "pages": "1-22"
+    }
+   ]
+  },
+  {
+   "id": "attia-25",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-25",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/01-1.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية الخامسة",
+     "pages": "1-57"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-3.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية التاسعة",
+     "pages": "1-56"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-18.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية الرابعة",
+     "pages": "1-54"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-10.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية الأولى",
+     "pages": "1-54"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية التاسعة",
+     "pages": "1-34"
+    }
+   ]
+  },
+  {
+   "id": "attia-26",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-26",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-17.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث والعشرون — القضية الرابعة",
+     "pages": "1-53"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-10.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني والعشرون — القضية الثانية",
+     "pages": "1-52"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-6.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية السابعة",
+     "pages": "1-52"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-الساسد-4.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية الثامنة",
+     "pages": "1-52"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية الخامسة",
+     "pages": "1-46"
+    }
+   ]
+  },
+  {
+   "id": "attia-27",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-27",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن عشر — القضية الأولى",
+     "pages": "1-52"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية الثانية",
+     "pages": "1-51"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-15.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية السابعة",
+     "pages": "1-51"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-12.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني والعشرون — القضية الخامسة",
+     "pages": "1-51"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية الثانية عشرة",
+     "pages": "1-50"
+    }
+   ]
+  },
+  {
+   "id": "attia-28",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-28",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-18.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث والعشرون — القضية الخامسة",
+     "pages": "1-49"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-12.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية الثالثة",
+     "pages": "1-48"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-15.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية الثامنة",
+     "pages": "1-48"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/حصاد-المحاماة-ـ-المجلد-الرابع_334-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الثامنة",
+     "pages": "1-48"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-13.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية الخامسة",
+     "pages": "1-47"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية الخامسة",
+     "pages": "1-15"
+    }
+   ]
+  },
+  {
+   "id": "attia-29",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-29",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-2.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية الرابعة",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-4.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية السادسة",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-محول-1.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية السابعة",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-9.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية العاشرة",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-3.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن عشر — القضية الرابعة",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-18.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية العاشرة",
+     "pages": "1-27"
+    }
+   ]
+  },
+  {
+   "id": "attia-30",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-30",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-17.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية العاشرة",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-الساسد-2.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية الثالثة",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-9.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن عشر — القضية العاشرة",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/فهرس2.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية العاشرة",
+     "pages": "1-44"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-19.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع عشر — القضية الثانية",
+     "pages": "1-44"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-12.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية الرابعة",
+     "pages": "1-32"
+    }
+   ]
+  },
+  {
+   "id": "attia-31",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-31",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-12.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية الثالثة",
+     "pages": "1-44"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-4.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية التاسعة",
+     "pages": "1-44"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-19.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية الخامسة",
+     "pages": "1-44"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية الثالثة",
+     "pages": "1-44"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-11.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية الأولى",
+     "pages": "1-43"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-6.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية الثامنة",
+     "pages": "1-36"
+    }
+   ]
+  },
+  {
+   "id": "attia-32",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-32",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/09/01-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الأول — القضية الثالثة",
+     "pages": "1-42"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية التاسعة",
+     "pages": "1-42"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية الأولى",
+     "pages": "1-42"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/09/01-6.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية الثانية",
+     "pages": "1-42"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-16.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية التاسعة",
+     "pages": "1-42"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/09/1.pdf",
+     "title": "من حصاد المحاماة — المجلد الأول — القضية الرابعة",
+     "pages": "1-41"
+    }
+   ]
+  },
+  {
+   "id": "attia-33",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-33",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/01.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية الحادية عشرة",
+     "pages": "1-41"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-8.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية الحادية عشرة",
+     "pages": "1-41"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/1-محول.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية الثالثة عشر",
+     "pages": "1-40"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-14.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية السادسة",
+     "pages": "1-40"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/1-3.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية الثانية عشرة",
+     "pages": "1-39"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/03.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع عشر — القضية الرابعة",
+     "pages": "1-39"
+    }
+   ]
+  },
+  {
+   "id": "attia-34",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-34",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-1.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية الثالثة",
+     "pages": "1-39"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن عشر — القضية الخامسة",
+     "pages": "1-38"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية الثانية",
+     "pages": "1-38"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/فهرس-5.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية السابعة",
+     "pages": "1-38"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية السابعة",
+     "pages": "1-38"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/0-17.pdf",
+     "title": "من حصاد المحاماة — المجلد العشرون — القضية الثالثة",
+     "pages": "1-38"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/فهرس-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية الرابعة",
+     "pages": "1-26"
+    }
+   ]
+  },
+  {
+   "id": "attia-35",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-35",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/01.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية السادسة",
+     "pages": "1-38"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-5.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية الثامنة",
+     "pages": "1-38"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/05/0-19.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث والعشرون — القضية السادسة",
+     "pages": "1-37"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1-9.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية الحادية عشرة",
+     "pages": "1-37"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-13.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية الثالثة",
+     "pages": "1-37"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية الثالثة",
+     "pages": "1-37"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية الرابعة",
+     "pages": "1-31"
+    }
+   ]
+  },
+  {
+   "id": "attia-36",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-36",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-6.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية التاسعة",
+     "pages": "1-37"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-9.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية الحادية عشرة",
+     "pages": "1-36"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-7.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية الثانية عشرة",
+     "pages": "1-36"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/04/02.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع عشر — القضية السابعة",
+     "pages": "1-36"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1-10.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية الثانية عشرة",
+     "pages": "1-35"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/1-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية العاشرة",
+     "pages": "1-35"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-9.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية الحادية عشرة",
+     "pages": "1-35"
+    }
+   ]
+  },
+  {
+   "id": "attia-37",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-37",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-الساسد-1.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية الثانية",
+     "pages": "1-35"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع-5.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الثامنة",
+     "pages": "1-35"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-14.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية السابعة",
+     "pages": "1-34"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-6.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية الحادية عشرة",
+     "pages": "1-34"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-4.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية السادسة",
+     "pages": "1-33"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-8.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية التاسعة",
+     "pages": "1-33"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-6.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية التاسعة",
+     "pages": "1-33"
+    }
+   ]
+  },
+  {
+   "id": "attia-38",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-38",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-8.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية العاشرة",
+     "pages": "1-33"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-5.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية السابعة",
+     "pages": "1-33"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-11.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية السادسة عشر",
+     "pages": "1-33"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-12.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية الرابعة",
+     "pages": "1-32"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-3.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية الخامسة",
+     "pages": "1-31"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية العاشرة",
+     "pages": "1-31"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/كتاب-من-حصاد-المحاماة-ـ-المجلد-السادس_315.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية السادسة",
+     "pages": "1-31"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-1.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية السادسة",
+     "pages": "1-31"
+    }
+   ]
+  },
+  {
+   "id": "attia-39",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-39",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-11.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية الأولى",
+     "pages": "1-31"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-10.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية الحادية عشرة",
+     "pages": "1-30"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-16.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية السابعة",
+     "pages": "1-30"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية الخامسة",
+     "pages": "1-30"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-8.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية الثالثة عشر",
+     "pages": "1-30"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-5.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية السابعة",
+     "pages": "1-29"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية السادسة",
+     "pages": "1-29"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية الثانية",
+     "pages": "1-29"
+    }
+   ]
+  },
+  {
+   "id": "attia-40",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-40",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/فهرس-3.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية الخامسة",
+     "pages": "1-29"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-15.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية الثامنة",
+     "pages": "1-29"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-10.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية الخامسة عشر",
+     "pages": "1-29"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/11.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية التاسعة",
+     "pages": "1-28"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية العاشرة",
+     "pages": "1-28"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/القضية-الأولى.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية الأولى",
+     "pages": "1-28"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-3.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث عشر — القضية الخامسة",
+     "pages": "1-27"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1-8.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية العاشرة",
+     "pages": "1-27"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/1-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية الحادية عشرة",
+     "pages": "1-27"
+    }
+   ]
+  },
+  {
+   "id": "attia-41",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-41",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية الثامنة",
+     "pages": "1-27"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السادس-1.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية الرابعة",
+     "pages": "1-27"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/0-2.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية السابعة",
+     "pages": "1-27"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/فهرس-7.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس — القضية الثامنة",
+     "pages": "1-26"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-13.pdf",
+     "title": "من حصاد المحاماة — المجلد العاشر — القضية الثالثة",
+     "pages": "1-26"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الثانية",
+     "pages": "1-25"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-20.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع عشر — القضية الخامسة",
+     "pages": "1-25"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-21.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع عشر — القضية السادسة",
+     "pages": "1-25"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-15.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس عشر — القضية الثامنة",
+     "pages": "1-25"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الثالثة",
+     "pages": "1-22"
+    }
+   ]
+  },
+  {
+   "id": "attia-42",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-42",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/011.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية السادسة",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/01/1-10.pdf",
+     "title": "من حصاد المحاماة — المجلد الحادي عشر — القضية الثانية عشرة",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-الرابع.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الحادية عشرة",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع-3.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الخامسة",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السابع-3.pdf",
+     "title": "من حصاد المحاماة — المجلد السابع — القضية الخامسة",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/03/0-8.pdf",
+     "title": "من حصاد المحاماة — المجلد الخامس عشر — القضية التاسعة",
+     "pages": "1-23"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/المجلد-الرابع-2.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع — القضية الرابعة",
+     "pages": "1-23"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/11/المجلد-السادس-الضية-5.pdf",
+     "title": "من حصاد المحاماة — المجلد السادس — القضية الخامسة",
+     "pages": "1-23"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-17.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية التاسعة",
+     "pages": "1-21"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية الثالثة",
+     "pages": "1-21"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-4.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني — القضية السابعة",
+     "pages": "1-20"
+    }
+   ]
+  },
+  {
+   "id": "attia-43",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-43",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-محول-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية الثالثة",
+     "pages": "1-20"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/0-3.pdf",
+     "title": "من حصاد المحاماة — المجلد التاسع — القضية الخامسة",
+     "pages": "1-19"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/12/1-5.pdf",
+     "title": "من حصاد المحاماة — المجلد الثامن — القضية السادسة",
+     "pages": "1-19"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/1.pdf",
+     "title": "من حصاد المحاماة — المجلد الثاني عشر — القضية التاسعة",
+     "pages": "1-19"
+    },
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2020/10/01-11.pdf",
+     "title": "من حصاد المحاماة — المجلد الثالث — القضية الثالثة",
+     "pages": "1-19"
+    }
+   ]
+  }
+ ]
+}
