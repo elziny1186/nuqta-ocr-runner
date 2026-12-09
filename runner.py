@@ -107,23 +107,27 @@ def existing_pages():
 
 def push(path, rows, dropped):
     fn = f'{W}/repo/{path}'
-    if os.path.exists(fn):                      # never rewrite a pushed file
-        path = path.replace('.jsonl', f'-retry{int(time.time())}.jsonl'); fn = f'{W}/repo/{path}'
-    os.makedirs(os.path.dirname(fn), exist_ok=True)
-    with open(fn, 'w', encoding='utf-8') as f:
-        for r in rows: f.write(json.dumps(r, ensure_ascii=False) + '\n')
     side = re.sub(r'\.jsonl$', '-dropped.json', path)
+    if os.path.exists(fn) or os.path.exists(f'{W}/repo/{side}'):   # never rewrite a pushed file
+        path = path.replace('.jsonl', f'-retry{int(time.time())}.jsonl'); fn = f'{W}/repo/{path}'
+        side = re.sub(r'\.jsonl$', '-dropped.json', path)
+    os.makedirs(os.path.dirname(fn), exist_ok=True)
+    if rows:
+        with open(fn, 'w', encoding='utf-8') as f:
+            for r in rows: f.write(json.dumps(r, ensure_ascii=False) + '\n')
     sf = f'{W}/repo/{side}'
     with open(sf, 'w', encoding='utf-8') as f:
         json.dump({'volume': vol, 'part': 1, 'seq': vol, 'file': PDFS[vol],
                    'dropped_count': len(dropped), 'pages': dropped}, f, ensure_ascii=False, indent=1)
-    git('add', path, side); git('commit', '-qm', f'nuqta actions v{vol:02d} {os.path.basename(path)}')
+    files = ([path] if rows else []) + [side]
+    git('add', *files); git('commit', '-qm', f'nuqta actions v{vol:02d} {os.path.basename(path)}')
     for i in range(8):
         git('pull', '-q', '--rebase')
         r = git('push', '-q')
         if r.returncode == 0:
             git('fetch', '-q')
-            if int(git('rev-list', '--count', '@{u}..HEAD').stdout.strip() or 0) == 0:
+            rv = git('rev-list', '--count', '@{u}..HEAD')
+            if rv.returncode == 0 and int(rv.stdout.strip() or 1) == 0:
                 log('pushed+confirmed', path, git('rev-parse', '--short', 'HEAD').stdout.strip()); return path
         time.sleep(10 + 3 * i)
     log('PUSH FAILED', path); return None
