@@ -25,6 +25,9 @@ on:
       minutes:
         description: 'Crawl minutes for this run'
         default: '55'
+      resume:
+        description: 'Set to 1 to resume collection after two blocked nights. Manual runs only.'
+        default: '0'
 concurrency:
   group: sa-fetch-public
   cancel-in-progress: false
@@ -49,4 +52,5 @@ jobs:
         working-directory: lvdb
         env:
           SA_BRANCH: sa-public
+          SA_RESUME: ${{ inputs.resume || '0' }}
         run: python tools/sa/sa_gh.py "${{ inputs.minutes || 55 }}"
