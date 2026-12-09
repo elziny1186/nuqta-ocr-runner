@@ -1,0 +1,1197 @@
+{
+ "_note": "Memoranda corpus, 149 documents, 11,280 pages, built from the eight slice agents' merged queues. Grouping: whole documents packed up to 255 pages per job (first-fit, largest first), so no document is cut mid-way except the seven longer than 255 pages, which are split by page range and marked in their own note. Each job carries a docs list; runner2 needs the additive patch that reads it, which is NOT committed. Titles are the site's own title where a document already has rows in the repo (8 documents), otherwise the decoded filename, because hamdykhalifa.com returns 503 to HTML from this machine. URLs are raw Arabic filenames exactly as the site serves them. Nine documents are byte-identical duplicates of another document under a different URL; all 149 are planned and the loader dedupes by text hash afterwards.",
+ "jobs": [
+  {
+   "id": "memo-01",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-01",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2024/01/المجلد-الثاني-م.pdf",
+     "title": "المجلد-الثاني-م",
+     "pages": "1-253"
+    }
+   ]
+  },
+  {
+   "id": "memo-02",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-02",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2024/01/المجلد-الثالث-م.pdf",
+     "title": "المجلد-الثالث-م",
+     "pages": "1-243"
+    }
+   ]
+  },
+  {
+   "id": "memo-03",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-03",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/YYYYYY_38.pdf",
+     "title": "YYYYYY_38",
+     "pages": "1-135"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الثاني-مذكرات-الطعن-بالنقض-_4_.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_4_",
+     "pages": "1-119"
+    }
+   ]
+  },
+  {
+   "id": "memo-04",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-04",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_2_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_2_",
+     "pages": "1-116"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/04/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_2_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_2_",
+     "pages": "1-116"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/212323.pdf",
+     "title": "مذكرة مقدمه أمام مجلس الدولة / وقف تنفيذ وإلغاء قرارات إزالة",
+     "pages": "1-15"
+    }
+   ]
+  },
+  {
+   "id": "memo-05",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-05",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_3_-1.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_3_-1",
+     "pages": "1-102"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_3_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_3_",
+     "pages": "1-102"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/11/مذكرة-أمام-محكمة-جنايات-قطر-رشوه.pdf",
+     "title": "مذكرة-أمام-محكمة-جنايات-قطر-رشوه",
+     "pages": "1-51"
+    }
+   ]
+  },
+  {
+   "id": "memo-06",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-06",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/04/مذكرات-بأسباب-الطعن-بالنقض-الجنائي-12.pdf",
+     "title": "مذكرات-بأسباب-الطعن-بالنقض-الجنائي-12",
+     "pages": "1-102"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الثاني-مذكرات-الطعن-بالنقض-_1_.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_1_",
+     "pages": "1-96"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/مذكرة-مقدمة-لمحكمة-الاستئناف-مدنى-_فسخ-عقد.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-الاستئناف-مدنى-_فسخ-عقد",
+     "pages": "1-57"
+    }
+   ]
+  },
+  {
+   "id": "memo-07",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-07",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الثاني-مذكرات-الطعن-بالنقض-_3_-1.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_3_-1",
+     "pages": "1-93"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الثاني-مذكرات-الطعن-بالنقض-_3_.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_3_",
+     "pages": "1-93"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_6_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_6_",
+     "pages": "1-69"
+    }
+   ]
+  },
+  {
+   "id": "memo-08",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-08",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_4_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_4_",
+     "pages": "1-85"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/014569.pdf",
+     "title": "014569",
+     "pages": "1-82"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-2-ص80.pdf",
+     "title": "مذكرة-2-ص80",
+     "pages": "1-80"
+    }
+   ]
+  },
+  {
+   "id": "memo-09",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-09",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-5-مدنى.pdf",
+     "title": "مذكرة-5-مدنى",
+     "pages": "1-80"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-طعن-للمحكمة-الإدارية-العليا.pdf",
+     "title": "مذكرة-طعن-للمحكمة-الإدارية-العليا",
+     "pages": "1-80"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/مذكرة_مقدمة_لمحكمة_الاستئناف_بطلان_تصرفات.pdf",
+     "title": "مذكرة_مقدمة_لمحكمة_الاستئناف_بطلان_تصرفات",
+     "pages": "1-80"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/04/الجزء-الثاني-مذكرات-الطعن-بالنقض-_15_.pdf",
+     "title": "الجزء الثاني مذكرات الطعن بالنقض_الدائرة الجنائية _15_",
+     "pages": "1-14"
+    }
+   ]
+  },
+  {
+   "id": "memo-10",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-10",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/03/مذكرة-5-مدنى.pdf",
+     "title": "مذكرة-5-مدنى",
+     "pages": "1-80"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-1-مدنى.pdf",
+     "title": "مذكرة-1-مدنى",
+     "pages": "1-79"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة-مقدمة-لمحكمة-القضاء-الإداري-.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-القضاء-الإداري-",
+     "pages": "1-79"
+    }
+   ]
+  },
+  {
+   "id": "memo-11",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-11",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-في-جناية-استعراض-قوة-وقتل-عمد-ص79.pdf",
+     "title": "مذكرة-في-جناية-استعراض-قوة-وقتل-عمد-ص79",
+     "pages": "1-79"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة_مقدمة_لمحكمة_الجنح_المستأنفة_بدبي_دولة-الإمارات.pdf",
+     "title": "مذكرة_مقدمة_لمحكمة_الجنح_المستأنفة_بدبي_دولة-الإمارات",
+     "pages": "1-79"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-استئناف-حكم-فسخ.pdf",
+     "title": "مذكرة-استئناف-حكم-فسخ",
+     "pages": "1-79"
+    }
+   ]
+  },
+  {
+   "id": "memo-12",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-12",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة-في-جناية-استعراض-قوة-وقتل-عمد-ص79.pdf",
+     "title": "مذكرة-في-جناية-استعراض-قوة-وقتل-عمد-ص79",
+     "pages": "1-79"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة-مقدمة-لمحكمة-الجنايات-رشوه.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-الجنايات-رشوه",
+     "pages": "1-79"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-3-ص78.pdf",
+     "title": "مذكرة-3-ص78",
+     "pages": "1-78"
+    }
+   ]
+  },
+  {
+   "id": "memo-13",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-13",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-1-ص78.pdf",
+     "title": "مذكرة-1-ص78",
+     "pages": "1-78"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-1-بأسباب-الطعن-بالنقض-اتجار-حشيش.pdf",
+     "title": "مذكرة-1-بأسباب-الطعن-بالنقض-اتجار-حشيش",
+     "pages": "1-78"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/03/مذكرة-1-بأسباب-الطعن-بالنقض-اتجار-حشيش-1.pdf",
+     "title": "مذكرة-1-بأسباب-الطعن-بالنقض-اتجار-حشيش-1",
+     "pages": "1-78"
+    }
+   ]
+  },
+  {
+   "id": "memo-14",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-14",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_13_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_13_",
+     "pages": "1-77"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/YYYYY_YYYYYY_YYYYY_YYYYYY_YYYYY.pdf",
+     "title": "YYYYY_YYYYYY_YYYYY_YYYYYY_YYYYY",
+     "pages": "1-75"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الثاني-مذكرات-الطعن-بالنقض-_5_.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_5_",
+     "pages": "1-74"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-7مدنى.pdf",
+     "title": "مذكرة-7مدنى",
+     "pages": "1-29"
+    }
+   ]
+  },
+  {
+   "id": "memo-15",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-15",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/04/الجزء-الثاني-مذكرات-الطعن-بالنقض-_13_.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_13_",
+     "pages": "1-74"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-1-بأسباب-الطعن-بالنقض-جنائي.pdf",
+     "title": "مذكرة-1-بأسباب-الطعن-بالنقض-جنائي",
+     "pages": "1-74"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-2-بأسباب-الطعن-بالنقض-جنائي.pdf",
+     "title": "مذكرة-2-بأسباب-الطعن-بالنقض-جنائي",
+     "pages": "1-74"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/08/الكتاب-1_page-0001-1.pdf",
+     "title": "الكتاب-1_page-0001-1",
+     "pages": "1-33"
+    }
+   ]
+  },
+  {
+   "id": "memo-16",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-16",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة-2-بأسباب-الطعن-بالنقض-جنائي.pdf",
+     "title": "مذكرة-2-بأسباب-الطعن-بالنقض-جنائي",
+     "pages": "1-74"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الثاني-مذكرات-الطعن-بالنقض-_2_.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_2_",
+     "pages": "1-73"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/الكتاب_page-0266.pdf",
+     "title": "الكتاب_page-0266",
+     "pages": "1-71"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-مقدمة-لمحكمة-الجنايات-سرقة-بالإكراه.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-الجنايات-سرقة-بالإكراه",
+     "pages": "1-37"
+    }
+   ]
+  },
+  {
+   "id": "memo-17",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-17",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-2-ص68.pdf",
+     "title": "مذكرة-2-ص68",
+     "pages": "1-68"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-2-ص68.pdf",
+     "title": "مذكرة-2-ص68",
+     "pages": "1-68"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-2-ص68-2.pdf",
+     "title": "مذكرة-2-ص68-2",
+     "pages": "1-68"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-1-مدنى-ج2.pdf",
+     "title": "مذكرة-1-مدنى-ج2",
+     "pages": "1-50"
+    }
+   ]
+  },
+  {
+   "id": "memo-18",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-18",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-2-ص68.pdf",
+     "title": "مذكرة-2-ص68",
+     "pages": "1-68"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة-2-ص68.pdf",
+     "title": "مذكرة-2-ص68",
+     "pages": "1-68"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/22222222222222222233333.pdf",
+     "title": "22222222222222222233333",
+     "pages": "1-66"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_9_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_9_",
+     "pages": "1-52"
+    }
+   ]
+  },
+  {
+   "id": "memo-19",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-19",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-4-مدنى.pdf",
+     "title": "مذكرة-4-مدنى",
+     "pages": "1-66"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/03/مذكرة-4-بطلان-عقد.pdf",
+     "title": "مذكرة-4-بطلان-عقد",
+     "pages": "1-66"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/08/مذكرة-مقدمة-للمحكمة-الإدارية_العليــــا-1-1.pdf",
+     "title": "مذكرة-مقدمة-للمحكمة-الإدارية_العليــــا-1-1",
+     "pages": "1-64"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_5_-1.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_5_-1",
+     "pages": "1-59"
+    }
+   ]
+  },
+  {
+   "id": "memo-20",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-20",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/مذكرة-3-ص64.pdf",
+     "title": "مذكرة-3-ص64",
+     "pages": "1-64"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-3-مدنى.pdf",
+     "title": "مذكرة-3-مدنى",
+     "pages": "1-61"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/08/مذكرة-3-مدنى.pdf",
+     "title": "مذكرة-3-مدنى",
+     "pages": "1-61"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة_مقدمة_لمحكمة_استئناف_دبي_فسخ.pdf",
+     "title": "مذكرة_مقدمة_لمحكمة_استئناف_دبي_فسخ",
+     "pages": "1-61"
+    }
+   ]
+  },
+  {
+   "id": "memo-21",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-21",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة_بأسباب_الطعن_بالنقض-_قتل-عمد.pdf",
+     "title": "مذكرة_بأسباب_الطعن_بالنقض-_قتل-عمد",
+     "pages": "1-61"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/مذكرة_مقدمة_لمحكمة_استئناف_دبي_فسخ.pdf",
+     "title": "مذكرة_مقدمة_لمحكمة_استئناف_دبي_فسخ",
+     "pages": "1-61"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/03/مذكرة-مقدمة-لمحكمة-القضاء-الإدارى.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-القضاء-الإدارى",
+     "pages": "1-61"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_8_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_8_",
+     "pages": "1-60"
+    }
+   ]
+  },
+  {
+   "id": "memo-22",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-22",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-2-ص59.pdf",
+     "title": "مذكرة-2-ص59",
+     "pages": "1-59"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-4-مدنى-ج2.pdf",
+     "title": "مذكرة-4-مدنى-ج2",
+     "pages": "1-59"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة-9-ص59.pdf",
+     "title": "مذكرة-9-ص59",
+     "pages": "1-59"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-2-بأسباب-الطعن-بالنقض.pdf",
+     "title": "مذكرة-2-بأسباب-الطعن-بالنقض",
+     "pages": "1-59"
+    }
+   ]
+  },
+  {
+   "id": "memo-23",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-23",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-6-ص55.pdf",
+     "title": "مذكرة-6-ص55",
+     "pages": "1-55"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-6-بأسباب-الطعن-بالنقض.pdf",
+     "title": "مذكرة-6-بأسباب-الطعن-بالنقض",
+     "pages": "1-55"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-طعن-مقدمة-لمحكمة-القضا-الإدارى-55ص.pdf",
+     "title": "مذكرة-طعن-مقدمة-لمحكمة-القضا-الإدارى-55ص",
+     "pages": "1-55"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-6-بأسباب-الطعن-بالنقض.pdf",
+     "title": "مذكرة-6-بأسباب-الطعن-بالنقض",
+     "pages": "1-55"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/11/مذكرة-أمام-محكمة-جنايات-دبي-إتجار-مخدرات.pdf",
+     "title": "مذكرة-أمام-محكمة-جنايات-دبي-إتجار-مخدرات",
+     "pages": "1-35"
+    }
+   ]
+  },
+  {
+   "id": "memo-24",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-24",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-1-ص54.pdf",
+     "title": "مذكرة-1-ص54",
+     "pages": "1-54"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة-1-ص54.pdf",
+     "title": "مذكرة-1-ص54",
+     "pages": "1-54"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/11/مذكرة-أمام-محكمة-جنايات-الكويت-حيازة-أسلحة-وزخائر.pdf",
+     "title": "مذكرة-أمام-محكمة-جنايات-الكويت-حيازة-أسلحة-وزخائر",
+     "pages": "1-52"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكـــــرة-2-لائحـــــــة-طعـــن-بالتمييـــز-دولة-الإمارات-...pdf",
+     "title": "مذكـــــرة-2-لائحـــــــة-طعـــن-بالتمييـــز-دولة-الإمارات-..",
+     "pages": "1-52"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-4-ص43.pdf",
+     "title": "مذكرة (4) بأسباب الطعن بالنقض “مدني”",
+     "pages": "1-43"
+    }
+   ]
+  },
+  {
+   "id": "memo-25",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-25",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-أمام-محكمة-جنايات-الكويت-حيازة-أسلحة-وزخائر.pdf",
+     "title": "مذكرة-أمام-محكمة-جنايات-الكويت-حيازة-أسلحة-وزخائر",
+     "pages": "1-52"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-4-ص-50-.pdf",
+     "title": "مذكرة-4-ص-50-",
+     "pages": "1-50"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة_طعن_بالنقض_مدنى_بطلان_جمعية_عمومية..pdf",
+     "title": "مذكرة_طعن_بالنقض_مدنى_بطلان_جمعية_عمومية.",
+     "pages": "1-50"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-3-طعن-مقدم-للمحكمة-الإدارية-العليا-3-ص50.pdf",
+     "title": "مذكرة-3-طعن-مقدم-للمحكمة-الإدارية-العليا-3-ص50",
+     "pages": "1-50"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة_طعن_بالنقض_مدنى_بطلان_جمعية_عمومية.pdf",
+     "title": "مذكرة_طعن_بالنقض_مدنى_بطلان_جمعية_عمومية",
+     "pages": "1-50"
+    }
+   ]
+  },
+  {
+   "id": "memo-26",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-26",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/04/مذكرة_طعن_بالنقض_بطلان_جمعية_عمومية.pdf",
+     "title": "مذكرة_طعن_بالنقض_بطلان_جمعية_عمومية",
+     "pages": "1-50"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-إتجار-أثار-.pdf",
+     "title": "مذكرة-إتجار-أثار-",
+     "pages": "1-49"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_11_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_11_",
+     "pages": "1-48"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_14_تزوير.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_14_تزوير",
+     "pages": "1-48"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-2-مدنى-ج2.pdf",
+     "title": "مذكرة-2-مدنى-ج2",
+     "pages": "1-48"
+    }
+   ]
+  },
+  {
+   "id": "memo-27",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-27",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة_بالدفاع_قضاء_مستعجل.pdf",
+     "title": "مذكرة_بالدفاع_قضاء_مستعجل",
+     "pages": "1-48"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/مذكرة_بالدفاع_قضاء_مستعجل.pdf",
+     "title": "مذكرة_بالدفاع_قضاء_مستعجل",
+     "pages": "1-48"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-6ص-46-.pdf",
+     "title": "مذكرة-6ص-46-",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-8-مدنى-ج2.pdf",
+     "title": "مذكرة-8-مدنى-ج2",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة-8-مدنى-ج2.pdf",
+     "title": "مذكرة-8-مدنى-ج2",
+     "pages": "1-46"
+    }
+   ]
+  },
+  {
+   "id": "memo-28",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-28",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة-_لمحكمة_القضاء_الإداري.pdf",
+     "title": "مذكرة-_لمحكمة_القضاء_الإداري",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/مذكرة-مقدمة-لمحكمة-القضاء-الإدارى.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-القضاء-الإدارى",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/03/مذكرة-8-مدنى-ج2.pdf",
+     "title": "مذكرة-8-مدنى-ج2",
+     "pages": "1-46"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/12/الجزء-الثاني-مذكرات-الطعن-بالنقض-_6_.pdf",
+     "title": "الجزء-الثاني-مذكرات-الطعن-بالنقض-_6_",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-1-ص45.pdf",
+     "title": "مذكرة-1-ص45",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-5-ص27.pdf",
+     "title": "مذكرة-5-ص27",
+     "pages": "1-27"
+    }
+   ]
+  },
+  {
+   "id": "memo-29",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-29",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/قتل-عمد-مع-سبق-الإصرار-والترصد.pdf",
+     "title": "قتل-عمد-مع-سبق-الإصرار-والترصد",
+     "pages": "1-45"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-7-مقدمة-لمحكمة-القضاء-الإدارى-ص44.pdf",
+     "title": "مذكرة-7-مقدمة-لمحكمة-القضاء-الإدارى-ص44",
+     "pages": "1-44"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-6.-مدنى-ج2.pdf",
+     "title": "مذكرة-6.-مدنى-ج2",
+     "pages": "1-43"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة-6.-مدنى-ج2.pdf",
+     "title": "مذكرة-6.-مدنى-ج2",
+     "pages": "1-43"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-1-طعن-بالنقض-جنائي.pdf",
+     "title": "مذكرة-1-طعن-بالنقض-جنائي",
+     "pages": "1-43"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/الكتاب-1_page-0034.pdf",
+     "title": "الكتاب-1_page-0034",
+     "pages": "1-37"
+    }
+   ]
+  },
+  {
+   "id": "memo-30",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-30",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/الكتاب-1_page-0359-1.pdf",
+     "title": "الكتاب-1_page-0359-1",
+     "pages": "1-42"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2020/11/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_10_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_10_",
+     "pages": "1-41"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-5-مقدمة-لمحكمة-القضاء-الإدارى-ص41.pdf",
+     "title": "مذكرة-5-مقدمة-لمحكمة-القضاء-الإدارى-ص41",
+     "pages": "1-41"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة-5-مقدمة-لمحكمة-القضاء-الإدارى-ص41.pdf",
+     "title": "مذكرة-5-مقدمة-لمحكمة-القضاء-الإدارى-ص41",
+     "pages": "1-41"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-2-مدنى.pdf",
+     "title": "مذكرة-2-مدنى",
+     "pages": "1-40"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-5-مدنى-ج2.pdf",
+     "title": "مذكرة-5-مدنى-ج2",
+     "pages": "1-40"
+    }
+   ]
+  },
+  {
+   "id": "memo-31",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-31",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-إلزام-وتعويض.pdf",
+     "title": "مذكرة-إلزام-وتعويض",
+     "pages": "1-40"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-2-مدنى.pdf",
+     "title": "مذكرة-2-مدنى",
+     "pages": "1-40"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/تزوير-في-محرر-رسمى.pdf",
+     "title": "تزوير-في-محرر-رسمى",
+     "pages": "1-39"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/11/مذكرة-مقدمة-لمحكمة-جنايات-أبو-ظبي-تزوير-.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-جنايات-أبو-ظبي-تزوير-",
+     "pages": "1-36"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-مقدمة-لمحكمة-جنايات-أبو-ظبي-تزوير-.pdf",
+     "title": "مذكرة-مقدمة-لمحكمة-جنايات-أبو-ظبي-تزوير-",
+     "pages": "1-36"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة-أمام-محكمة-جنايات-دبي-إتجار-مخدرات.pdf",
+     "title": "مذكرة-أمام-محكمة-جنايات-دبي-إتجار-مخدرات",
+     "pages": "1-35"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/08/مذكرة-7مدنى.pdf",
+     "title": "مذكرة-7مدنى",
+     "pages": "1-29"
+    }
+   ]
+  },
+  {
+   "id": "memo-32",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-32",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/03/مذكرة-أمام-محكمة-جنايات-دبي-إتجار-مخدرات.pdf",
+     "title": "مذكرة-أمام-محكمة-جنايات-دبي-إتجار-مخدرات",
+     "pages": "1-35"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/04/الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_7_.pdf",
+     "title": "الجزء-الأول-_-مذكرات-أمام-محاكم-الجنايات-_7_",
+     "pages": "1-34"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-6-مدنى.pdf",
+     "title": "مذكرة-6-مدنى",
+     "pages": "1-34"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/09/مذكرة_لمحكمة_الجنايات_هيروين.pdf",
+     "title": "مذكرة_لمحكمة_الجنايات_هيروين",
+     "pages": "1-34"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-5-ص34.pdf",
+     "title": "مذكرة-5-ص34",
+     "pages": "1-34"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/مذكرة-7-للمحكمة-الإدارية-العليا-ص34.pdf",
+     "title": "مذكرة للمحكمه الاداريه العليا",
+     "pages": "1-34"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة_لمحكمة_استئناف_القاهرة_صوريـــة_عقــــد_بيـــــع.pdf",
+     "title": "مذكرة_لمحكمة_استئناف_القاهرة_صوريـــة_عقــــد_بيـــــع",
+     "pages": "1-34"
+    }
+   ]
+  },
+  {
+   "id": "memo-33",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-33",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/10/مذكرة-مقدمة-للمحكمة-الإاري-العليا.pdf",
+     "title": "مذكرة-مقدمة-للمحكمة-الإاري-العليا",
+     "pages": "1-33"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/02/مذكرة_مقدمة_لمحكمة_استئناف_دبــي-_إلــــــــــــزام.pdf",
+     "title": "مذكرة_مقدمة_لمحكمة_استئناف_دبــي-_إلــــــــــــزام",
+     "pages": "1-33"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/11/مذكرةمقدمه-لمحكمة-جنايات-رأس-الخيمة-بدولة-الإماراتشروع-في-قتل.pdf",
+     "title": "مذكرةمقدمه-لمحكمة-جنايات-رأس-الخيمة-بدولة-الإماراتشروع-في-قتل",
+     "pages": "1-32"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-طعن-بالنقض-مقدمه-للمحكمة-العليا-بعمان.pdf",
+     "title": "مذكرة-طعن-بالنقض-مقدمه-للمحكمة-العليا-بعمان",
+     "pages": "1-32"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-7-مدنى-ج2.pdf",
+     "title": "مذكرة-7-مدنى-ج2",
+     "pages": "1-31"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/04/مذكرة-8-باسباب-الطعن-بالنقض-للإدارية-العليا-ص31.pdf",
+     "title": "مذكرة-8-باسباب-الطعن-بالنقض-للإدارية-العليا-ص31",
+     "pages": "1-31"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-7-ص-30-.pdf",
+     "title": "مذكرة-7-ص-30-",
+     "pages": "1-30"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/11/هيروين.pdf",
+     "title": "هيروين",
+     "pages": "1-30"
+    }
+   ]
+  },
+  {
+   "id": "memo-34",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-34",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-7-ص-30-.pdf",
+     "title": "مذكرة-7-ص-30-",
+     "pages": "1-30"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2026/01/مذكرة-7-ص-30-.pdf",
+     "title": "مذكرة-7-ص-30-",
+     "pages": "1-30"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-3-ص24.pdf",
+     "title": "مذكرة (3) بأسباب الطعن بالنقض “مدني”",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/07/مذكرة-5ص-24-.pdf",
+     "title": "مذكرة طعن بالنقض “رد وبـطـلان”",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/08/مذكرة-جنائي-امام-دائرة-جنح.pdf",
+     "title": "مذكرة جنائي امام دائرة جنح",
+     "pages": "1-24"
+    },
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2025/12/مذكرة-3-ص24.pdf",
+     "title": "مذكرة بأسباب الطعن بالنقض (مدني)",
+     "pages": "1-24"
+    }
+   ]
+  },
+  {
+   "id": "memo-35",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-35",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الخامس.pdf",
+     "title": "المجلد-الخامس",
+     "pages": "1-173",
+     "note": "split of a 518-page document, part 1 of 3"
+    }
+   ]
+  },
+  {
+   "id": "memo-36",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-36",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الخامس.pdf",
+     "title": "المجلد-الخامس",
+     "pages": "174-346",
+     "note": "split of a 518-page document, part 2 of 3"
+    }
+   ]
+  },
+  {
+   "id": "memo-37",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-37",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الخامس.pdf",
+     "title": "المجلد-الخامس",
+     "pages": "347-518",
+     "note": "split of a 518-page document, part 3 of 3"
+    }
+   ]
+  },
+  {
+   "id": "memo-38",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-38",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-السادس.pdf",
+     "title": "المجلد-السادس",
+     "pages": "1-245",
+     "note": "split of a 490-page document, part 1 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-39",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-39",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-السادس.pdf",
+     "title": "المجلد-السادس",
+     "pages": "246-490",
+     "note": "split of a 490-page document, part 2 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-40",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-40",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الثالث.pdf",
+     "title": "المجلد-الثالث",
+     "pages": "1-235",
+     "note": "split of a 470-page document, part 1 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-41",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-41",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الثالث.pdf",
+     "title": "المجلد-الثالث",
+     "pages": "236-470",
+     "note": "split of a 470-page document, part 2 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-42",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-42",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الثانى.pdf",
+     "title": "المجلد-الثانى",
+     "pages": "1-206",
+     "note": "split of a 411-page document, part 1 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-43",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-43",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الثانى.pdf",
+     "title": "المجلد-الثانى",
+     "pages": "207-411",
+     "note": "split of a 411-page document, part 2 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-44",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-44",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الرابع.pdf",
+     "title": "المجلد-الرابع",
+     "pages": "1-205",
+     "note": "split of a 410-page document, part 1 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-45",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-45",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/02/المجلد-الرابع.pdf",
+     "title": "المجلد-الرابع",
+     "pages": "206-410",
+     "note": "split of a 410-page document, part 2 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-46",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-46",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/12/المجلد-الأول-م.pdf",
+     "title": "المجلد-الأول-م",
+     "pages": "1-181",
+     "note": "split of a 362-page document, part 1 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-47",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-47",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2023/12/المجلد-الأول-م.pdf",
+     "title": "المجلد-الأول-م",
+     "pages": "182-362",
+     "note": "split of a 362-page document, part 2 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-48",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-48",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/04/مذكرات-بأسباب-الطعن-بالنقض-الجنائي-14.pdf",
+     "title": "مذكرات-بأسباب-الطعن-بالنقض-الجنائي-14",
+     "pages": "1-131",
+     "note": "split of a 261-page document, part 1 of 2"
+    }
+   ]
+  },
+  {
+   "id": "memo-49",
+   "source": "memoranda",
+   "dest": "memoranda",
+   "prefix": "memo-49",
+   "docs": [
+    {
+     "source_url": "https://hamdykhalifa.com/wp-content/uploads/2021/04/مذكرات-بأسباب-الطعن-بالنقض-الجنائي-14.pdf",
+     "title": "مذكرات-بأسباب-الطعن-بالنقض-الجنائي-14",
+     "pages": "132-261",
+     "note": "split of a 261-page document, part 2 of 2"
+    }
+   ]
+  }
+ ]
+}
