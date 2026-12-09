@@ -1,0 +1,20 @@
+{
+ "_note": "smoke test: one attia PDF, pages 1-3, to confirm an image-only page passes the gate before the 43-job batch",
+ "jobs": [
+  {
+   "id": "attia-smoke",
+   "source": "egyls",
+   "persona": "attia",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "attia-smoke",
+   "docs": [
+    {
+     "source_url": "https://egyls.com/wp-content/uploads/2021/02/0-محول-1.pdf",
+     "title": "من حصاد المحاماة — المجلد الرابع عشر — القضية الثالثة",
+     "pages": "1-3"
+    }
+   ]
+  }
+ ]
+}
