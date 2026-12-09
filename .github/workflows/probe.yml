@@ -1,0 +1,26 @@
+name: net-probe
+# One-job connectivity probe: can a GitHub runner reach the two third-party hosts the
+# remaining corpus lives on? Writes no data, downloads nothing to disk, prints only
+# status, content-type, byte count and the IP it connected to.
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe hosts
+        env:
+          HAMDY: 'https://hamdykhalifa.com/wp-content/uploads/2021/04/%D8%A7%D9%84%D8%AC%D8%B2%D8%A1-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%85%D8%B0%D9%83%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D8%B9%D9%86-%D8%A8%D8%A7%D9%84%D9%86%D9%82%D8%B6-_15_.pdf'
+          EGYLS: 'https://egyls.com/%d9%83%d8%aa%d8%a7%d8%a8-%d9%85%d8%a8%d8%af%d8%a3-%d8%b9%d9%8a%d9%86%d9%8a%d8%a9-%d9%88%d8%b4%d8%ae%d8%b5%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d8%b9%d9%88%d9%89-%d8%a7%d9%84%d8%ac%d9%86%d8%a7%d8%a6%d9%8a/'
+        run: |
+          echo "runner ip:"; curl -s --max-time 20 https://api.ipify.org; echo
+          for name in HAMDY EGYLS; do
+            u="${!name}"
+            echo "== $name $u"
+            curl -sS -L --max-time 90 -A 'Mozilla/5.0 (X11; Linux x86_64)' -o /dev/null \
+              -w 'status=%{http_code} type=%{content_type} bytes=%{size_download} ip=%{remote_ip} time=%{time_total}\n' "$u" \
+              || echo "curl exit $?"
+            curl -sS -I -L --max-time 60 -A 'Mozilla/5.0 (X11; Linux x86_64)' "$u" | head -6 || true
+            echo
+          done
