@@ -11,20 +11,29 @@
 # triggers: code from a fork or a PR branch would then run with that token in scope.
 name: sa-fetch
 on:
-  # ONE nightly run. This was briefly every 20 minutes, to get a fresh runner IP
-  # after a WAF rejection. That was removed on purpose, not by accident: "Request
-  # Rejected" is the gateway saying no, and rotating egress to keep asking after a
-  # site has said no is not behaviour we run unattended against a government
-  # gateway. Do not reinstate a frequent schedule, do not add proxies, and do not
-  # try to make the runner IP stable. If the gateway blocks a night, that night is
-  # lost and we accept it.
+  # TWO FIRES A NIGHT, six hours apart, each with a 360-minute crawl budget.
+  # The schedule was briefly every 20 minutes, to get a fresh runner IP after a WAF
+  # rejection. That was removed on purpose, not by accident: "Request Rejected" is
+  # the gateway saying no, and rotating egress to keep asking after a site has said
+  # no is not behaviour we run unattended against a government gateway. Do not
+  # reinstate a frequent schedule, do not add proxies, and do not try to make the
+  # runner IP stable. If the gateway blocks a run, that run is lost and we accept it.
+  #
+  # NO OVERLAP ON THE STATE BRANCH, TWO WAYS:
+  #   1. the concurrency group below serialises runs: a second run cannot start
+  #      while one is in progress.
+  #   2. because that queue would otherwise start the second run late and back to
+  #      back, the first step skips a scheduled fire when the previous run was still
+  #      going at the moment this one was created. Skipped fires do not crawl, do not
+  #      touch state, and are not counted as blocked runs.
   schedule:
-    - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo, once a day
+    - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo
+    - cron: '0 7 * * *'   # 07:00 UTC = 09:00 Cairo, six hours after the first
   workflow_dispatch:
     inputs:
       minutes:
         description: 'Crawl minutes for this run'
-        default: '240'
+        default: '360'
       resume:
         description: 'Set to 1 to resume collection after two blocked nights. Manual runs only.'
         default: '0'
@@ -33,12 +42,62 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: read
+  actions: read
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 300   # 240-minute budget plus checkout and commit
+    timeout-minutes: 400   # 360-minute budget plus checkout and commit
     steps:
+      - name: Skip a scheduled fire when the previous run was still going
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, urllib.request
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          me = os.environ['GITHUB_RUN_ID']
+          tok = os.environ['GH_TOKEN']
+
+          def get(url):
+              req = urllib.request.Request(url, headers={
+                  'Authorization': 'Bearer ' + tok,
+                  'Accept': 'application/vnd.github+json',
+              })
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+
+          def ts(s):
+              return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
+
+          created = ts(get('https://api.github.com/repos/%s/actions/runs/%s' % (repo, me))['created_at'])
+          runs = get('https://api.github.com/repos/%s/actions/workflows/sa-fetch.yml/runs?per_page=20' % repo)['workflow_runs']
+
+          overlapping = [
+              r for r in runs
+              if str(r['id']) != me
+              and r.get('run_started_at')
+              and ts(r['run_started_at']) < created < ts(r['updated_at'])
+          ]
+
+          if overlapping:
+              o = overlapping[0]
+              msg = ('skipped: run %s (status %s, conclusion %s) was still in progress at this fire time %s. '
+                     'This fire did not crawl, did not touch state, and does not count as a blocked run.'
+                     % (o['id'], o['status'], o.get('conclusion'), created.isoformat()))
+              print(msg, flush=True)
+              with open(os.environ['GITHUB_ENV'], 'a') as f:
+                  f.write('SA_SKIP=1\n')
+              sp = os.environ.get('GITHUB_STEP_SUMMARY')
+              if sp:
+                  with open(sp, 'a') as f:
+                      f.write('## sa-fetch skipped\n\n' + msg + '\n')
+          else:
+              print('no overlapping run at fire time %s; proceeding' % created.isoformat(), flush=True)
+          PY
       - name: Check out the private data repo on the fetch branch
+        if: env.SA_SKIP != '1'
         uses: actions/checkout@v4
         with:
           repository: elziny1186/lawvec-data-backup
@@ -46,11 +105,13 @@ jobs:
           token: ${{ secrets.LAWVEC_PUSH_TOKEN }}
           path: lvdb
       - uses: actions/setup-python@v5
+        if: env.SA_SKIP != '1'
         with:
           python-version: '3.11'
       - name: Crawl and commit state to the fetch branch
+        if: env.SA_SKIP != '1'
         working-directory: lvdb
         env:
           SA_BRANCH: sa-public
           SA_RESUME: ${{ inputs.resume || '0' }}
-        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 240 }}"
+        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 360 }}"
