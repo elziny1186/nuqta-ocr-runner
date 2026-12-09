@@ -117,4 +117,8 @@ jobs:
         env:
           SA_BRANCH: sa-public
           SA_RESUME: ${{ inputs.resume || '0' }}
+          # Pacing: seconds between request STARTS. 7.5 = 8 requests a minute (60/8),
+          # one every 7.5 seconds. Slower than the 2.5-3.0s of sleep before, to test
+          # whether the gateway's rejections are a rate window rather than a ban.
+          SA_PACE: '7.5'
         run: python tools/sa/sa_gh.py "${{ inputs.minutes || 345 }}"
