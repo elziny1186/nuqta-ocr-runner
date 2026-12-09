@@ -11,17 +11,20 @@
 # triggers: code from a fork or a PR branch would then run with that token in scope.
 name: sa-fetch
 on:
-  # Every 20 minutes, not every three hours. A WAF block lands somewhere between
-  # 57 and 75 documents into a run and then that runner's IP is done, so what buys
-  # documents is more attempts on fresh IPs, not longer attempts. Each attempt keeps
-  # a 15-minute budget and exits immediately on a block.
+  # ONE nightly run. This was briefly every 20 minutes, to get a fresh runner IP
+  # after a WAF rejection. That was removed on purpose, not by accident: "Request
+  # Rejected" is the gateway saying no, and rotating egress to keep asking after a
+  # site has said no is not behaviour we run unattended against a government
+  # gateway. Do not reinstate a frequent schedule, do not add proxies, and do not
+  # try to make the runner IP stable. If the gateway blocks a night, that night is
+  # lost and we accept it.
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo, once a day
   workflow_dispatch:
     inputs:
       minutes:
         description: 'Crawl minutes for this run'
-        default: '15'
+        default: '55'
 concurrency:
   group: sa-fetch-public
   cancel-in-progress: false
@@ -30,7 +33,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 18   # under the 20-minute cadence, so the slot frees for the next attempt
+    timeout-minutes: 75   # 55-minute budget plus checkout and commit
     steps:
       - name: Check out the private data repo on the fetch branch
         uses: actions/checkout@v4
@@ -46,4 +49,4 @@ jobs:
         working-directory: lvdb
         env:
           SA_BRANCH: sa-public
-        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 15 }}"
+        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 55 }}"
