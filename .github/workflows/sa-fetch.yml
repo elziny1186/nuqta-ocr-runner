@@ -1,0 +1,45 @@
+# Saudi (SA) decisions fetcher.
+#
+# WHY THIS LIVES IN A PUBLIC REPO: public repositories get unlimited standard-runner
+# minutes, private ones are capped at 2,000 a month shared across the account. The
+# fetching is the expensive part, so it runs here; the private repo keeps the code,
+# the data and the ingestion.
+#
+# TRIGGERS ARE DELIBERATE: schedule and workflow_dispatch only.
+# This job holds LAWVEC_PUSH_TOKEN, which can write to the private repository
+# elziny1186/lawvec-data-backup. Never add pull_request, push, or workflow_run
+# triggers: code from a fork or a PR branch would then run with that token in scope.
+name: sa-fetch
+on:
+  schedule:
+    - cron: '7 */3 * * *'   # eight short runs a day, roughly every three hours
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Crawl minutes for this run'
+        default: '30'
+concurrency:
+  group: sa-fetch-public
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the private data repo on the fetch branch
+        uses: actions/checkout@v4
+        with:
+          repository: elziny1186/lawvec-data-backup
+          ref: sa-public
+          token: ${{ secrets.LAWVEC_PUSH_TOKEN }}
+          path: lvdb
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Crawl and commit state to the fetch branch
+        working-directory: lvdb
+        env:
+          SA_BRANCH: sa-public
+        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 30 }}"
