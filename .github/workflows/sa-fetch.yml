@@ -29,14 +29,20 @@ on:
   #      back, the first step skips a scheduled fire when the previous run was still
   #      going at the moment this one was created. Skipped fires do not crawl, do not
   #      touch state, and are not counted as blocked runs.
-  schedule:
-    - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo
-    - cron: '0 7 * * *'   # 07:00 UTC = 09:00 Cairo, six hours after the first
+  # SCHEDULE PAUSED for the pacing experiment on 2026-12-09: three manual dispatches
+  # at 8, 10 and 12 requests a minute, so the experiment is the only thing running.
+  # Restore these two fires, at the winning pace, as soon as the experiment ends.
+  # schedule:
+  #   - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo
+  #   - cron: '0 7 * * *'   # 07:00 UTC = 09:00 Cairo, six hours after the first
   workflow_dispatch:
     inputs:
       minutes:
         description: 'Crawl minutes for this run'
         default: '345'
+      pace:
+        description: 'Seconds between request starts: 7.5 = 8/min, 6 = 10/min, 5 = 12/min'
+        default: '7.5'
       resume:
         description: 'Set to 1 to resume collection after two blocked nights. Manual runs only.'
         default: '0'
@@ -118,7 +124,6 @@ jobs:
           SA_BRANCH: sa-public
           SA_RESUME: ${{ inputs.resume || '0' }}
           # Pacing: seconds between request STARTS. 7.5 = 8 requests a minute (60/8),
-          # one every 7.5 seconds. Slower than the 2.5-3.0s of sleep before, to test
-          # whether the gateway's rejections are a rate window rather than a ban.
-          SA_PACE: '7.5'
+          # 6.0 = 10/min, 5.0 = 12/min. Manual dispatches can set it with the pace input.
+          SA_PACE: ${{ inputs.pace || '7.5' }}
         run: python tools/sa/sa_gh.py "${{ inputs.minutes || 345 }}"
