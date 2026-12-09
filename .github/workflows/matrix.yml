@@ -1,0 +1,70 @@
+name: nuqta-ocr-matrix
+# 16 jobs, one wave, under the 20-job Free-plan concurrency ceiling.
+# Ranges sized so the longest job is 255 pages (about 4h47m of OCR at the measured
+# 67.5 s/page, roughly 80% of the 6-hour job cap). Jobs 9-16 wait 3 minutes so
+# archive.org does not see 16 simultaneous 40 MB PDF fetches from one IP.
+on:
+  workflow_dispatch:
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {vol: 1, start: 1,    end: 223,  delay: 0}
+          - {vol: 1, start: 224,  end: 446,  delay: 0}
+          - {vol: 1, start: 447,  end: 669,  delay: 0}
+          - {vol: 1, start: 670,  end: 892,  delay: 0}
+          - {vol: 1, start: 893,  end: 1115, delay: 0}
+          - {vol: 1, start: 1116, end: 1336, delay: 0}
+          - {vol: 2, start: 1,    end: 255,  delay: 0}
+          - {vol: 2, start: 256,  end: 510,  delay: 0}
+          - {vol: 2, start: 511,  end: 765,  delay: 3}
+          - {vol: 2, start: 766,  end: 1020, delay: 3}
+          - {vol: 2, start: 1021, end: 1275, delay: 3}
+          - {vol: 3, start: 1,    end: 242,  delay: 3}
+          - {vol: 3, start: 243,  end: 484,  delay: 3}
+          - {vol: 3, start: 485,  end: 726,  delay: 3}
+          - {vol: 3, start: 727,  end: 968,  delay: 3}
+          - {vol: 3, start: 969,  end: 1207, delay: 3}
+    steps:
+      - uses: actions/checkout@v4
+      - name: stagger archive.org fetch
+        run: if [ "${{ matrix.delay }}" != "0" ]; then sleep $(( ${{ matrix.delay }} * 60 )); fi
+      - name: system packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils python3-pil cmake
+      - name: runner info
+        run: nproc && free -g | head -2
+      - name: cache llama.cpp build
+        id: cache-llama
+        uses: actions/cache@v4
+        with:
+          path: llama.cpp/build/bin
+          key: llama-mtmd-cpu-generic-v1
+      - name: build llama.cpp
+        if: steps.cache-llama.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/ggml-org/llama.cpp
+          cd llama.cpp
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON
+          cmake --build build -j$(nproc) --target llama-mtmd-cli
+      - name: cache models
+        id: cache-models
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: nuqta-gguf-v1
+      - name: download models
+        if: steps.cache-models.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p models
+          for f in nuqta-ocr-0.8b-Q4_K_M.gguf nuqta-ocr-0.8b-mmproj-f16.gguf; do
+            curl -sL -o models/$f https://huggingface.co/SalahALHaismawi/Nuqta-Arabic-OCR-0.8B-GGUF/resolve/main/$f
+          done
+          ls -la models
+      - name: OCR
+        env:
+          LAWVEC_PAT: ${{ secrets.LAWVEC_PAT }}
+        run: python3 runner.py ${{ matrix.vol }} ${{ matrix.start }} ${{ matrix.end }} incoming 40
