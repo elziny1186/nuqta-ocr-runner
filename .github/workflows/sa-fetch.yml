@@ -29,11 +29,13 @@ on:
   #      back, the first step skips a scheduled fire when the previous run was still
   #      going at the moment this one was created. Skipped fires do not crawl, do not
   #      touch state, and are not counted as blocked runs.
-  # TWO FIRES A NIGHT, six hours apart, at 14 requests a minute.
-  # The 2026-12-09 pacing experiment (8, 10, 12 per minute) showed the gateway trips
-  # on a roughly nine-minute window, not a document count: 14/min yielded 458 docs in
-  # 32 minutes, 10/min 269 in 31, 8/min 21 on an unlucky address. So the fastest pace
-  # the site tolerates wins, and we stop when it refuses.
+  # TWO FIRES A NIGHT, six hours apart, at 8 requests a minute (SA_PACE 7.5, start to start).
+  # 2026-12-10: the parent set the target back to 8/min. The 2026-12-09 experiment showed the
+  # gateway trips on a roughly nine-minute window, not a document count, and that 14/min banks
+  # more inside one window (458 docs in 32 min) - but last night's 13.52/min run ended in a
+  # waf_block, so the rate is capped at the 8/min target and a real backoff now runs after the
+  # first rejection (see tools/sa/sa_gh.py: first rejection backs off SA_WAF_BACKOFF seconds,
+  # a second rejection in the same run ends it cleanly instead of grinding into the block).
   schedule:
     - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo
     - cron: '0 7 * * *'   # 07:00 UTC = 09:00 Cairo, six hours after the first
@@ -43,8 +45,8 @@ on:
         description: 'Crawl minutes for this run'
         default: '345'
       pace:
-        description: 'Seconds between request starts: 4.3 = 14/min, 6 = 10/min, 7.5 = 8/min'
-        default: '4.3'
+        description: 'Seconds between request starts: 7.5 = 8/min (target), 6 = 10/min, 4.3 = 14/min'
+        default: '7.5'
       resume:
         description: 'Set to 1 to resume collection after two blocked nights. Manual runs only.'
         default: '0'
@@ -125,8 +127,9 @@ jobs:
         env:
           SA_BRANCH: sa-public
           SA_RESUME: ${{ inputs.resume || '0' }}
-          # Pacing: seconds between request STARTS. 4.3 = 14 requests a minute (60/14),
-          # the pace the site tolerated best on 2026-12-09. Manual dispatches can
-          # override it with the pace input.
-          SA_PACE: ${{ inputs.pace || '4.3' }}
+          # Pacing: seconds between request STARTS. 7.5 = 8 requests a minute, the target set on
+          # 2026-12-10. Manual dispatches can override it with the pace input.
+          SA_PACE: ${{ inputs.pace || '7.5' }}
+          # Wait after the FIRST WAF rejection in a run; a second rejection in the same run ends it.
+          SA_WAF_BACKOFF: '120'
         run: python tools/sa/sa_gh.py "${{ inputs.minutes || 345 }}"
