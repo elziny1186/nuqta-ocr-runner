@@ -46,12 +46,21 @@ def busy():
     return n
 
 
+def summary(lines):
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if path:
+        with open(path, 'a', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+
+
 def main():
     b = busy()
     need = max(0, min(CAP, TARGET - b))
     print(f'busy={b} target={TARGET} need={need}')
+    summary([f'busy={b} target={TARGET} need={need}'])
     if need == 0:
         print('nothing to do')
+        summary(['nothing to do'])
         return
     lines = [l.strip() for l in open(QUEUE, encoding='utf-8') if l.strip() and not l.startswith('#')]
     picked, rest = lines[:need], lines[need:]
@@ -89,8 +98,10 @@ def main():
             print('queue updated')
             break
         time.sleep(5 + 3 * i)
+    summary(['dispatched ' + ', '.join(d.split()[0] for d in done)])
     if failed:
         print('still queued after failure:', failed)
+        summary(['dispatch failed: ' + ', '.join(failed)])
 
 
 main()
