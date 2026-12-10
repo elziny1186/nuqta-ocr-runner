@@ -51,7 +51,12 @@ jobs:
       - name: stagger fetch
         run: if [ "${{ matrix.delay }}" != "0" ]; then sleep $(( ${{ matrix.delay }} * 60 )); fi
       - name: system packages
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils python3-pil cmake
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils python3-pil cmake && break
+            echo "apt attempt $i failed, retrying in 15s"; sleep 15
+          done
+          command -v pdftoppm && python3 -c "import PIL; print('PIL ok')"
       - name: runner info
         run: nproc && free -g | head -2
       - name: cache llama.cpp build
