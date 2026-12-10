@@ -6,12 +6,13 @@ usage: runner2.py JOB.json [SLICE]
 The job file is a JSON list of job specs, each:
   {
     "id": "waseet-v04-a",
-    "source": "waseet" | "memoranda" | "egyls",
+    "source": "waseet" | "memoranda" | "egyls" | "archive",
     "source_url": "...",            # direct PDF url, or archive.org download url
     "title": "...",
     "pages": "1-255" | [1,5,9],     # range string or explicit page list
     "volume": 4, "part": 1, "seq": 4,        # waseet only
     "persona": "sanhouri"|"khalifa",         # optional, per source default
+    "item": "AAskZad-0178753",              # archive source only: the archive.org item
     "type": "book"|"memorandum"|"ruling",
     "dest": "incoming"
   }
@@ -136,6 +137,19 @@ def row_for(spec, page, text):
         if spec.get('persona'): row['persona'] = spec['persona']
         row.update({'jur': 'eg', 'type': spec.get('type', 'book'), 'title': spec['title'],
                     'source_url': url, 'file': os.path.basename(url), 'page': page,
+                    'ocr': 'nuqta', 'text': text})
+        return row
+    if s == 'archive':
+        # any archive.org item: the row says archive.org and names the item, so provenance is
+        # the item itself and never a vendor of ours. Same field order as the waseet rows.
+        row = {'source': 'archive.org'}
+        if spec.get('persona'): row['persona'] = spec['persona']
+        row.update({'jur': spec.get('jur', 'eg'), 'type': spec.get('type', 'book'),
+                    'title': spec['title']})
+        if spec.get('item'): row['item'] = spec['item']
+        if spec.get('volume') is not None: row['volume'] = spec['volume']
+        if spec.get('part') is not None: row['part'] = spec['part']
+        row.update({'source_url': url, 'file': os.path.basename(url), 'page': page,
                     'ocr': 'nuqta', 'text': text})
         return row
     raise SystemExit('unknown source ' + s)
