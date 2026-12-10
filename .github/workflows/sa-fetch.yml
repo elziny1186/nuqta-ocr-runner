@@ -137,9 +137,12 @@ jobs:
           # Pacing: seconds between request STARTS. 7.5 = 8 requests a minute, the target set on
           # 2026-12-10. Manual dispatches can override it with the pace input.
           SA_PACE: ${{ inputs.pace || '7.5' }}
-          # Wait after the FIRST WAF rejection in a run; a second rejection in the same run ends it.
+          # Wait after a refusal, then retry the same document once.
           SA_WAF_BACKOFF: '120'
           # A refusal that survives three consecutive backoffs for the same document ends the run
-          # (the window is then longer than ~6 minutes). The cap ends a pathological night.
+          # and the rest of that day. The cap ends a pathological run the same way.
           SA_WAF_MAX: '35'
-        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 345 }}"
+          # Refusals per hour at or above this also ends the rest of the day. Baseline measured
+          # 2026-12-10: 23 refusals in 345 minutes = 4.0/hour, so 6 is half again the baseline.
+          SA_WAF_RATE_MAX: '6'
+        run: python tools/sa/sa_gh.py "${{ inputs.minutes || 300 }}"
