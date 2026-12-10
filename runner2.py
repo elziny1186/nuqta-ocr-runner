@@ -25,7 +25,7 @@ Design notes:
 - The quality gate and the -dropped.json sidecar are the same as the Waseet producer.
 - A page that fails, is blank, or is rejected by the gate never blocks the rest of the job.
 """
-import os, re, sys, json, time, math, glob, base64, subprocess, urllib.parse
+import os, re, sys, json, time, math, glob, base64, subprocess, shutil, urllib.parse
 from PIL import Image, ImageStat
 from gate import gate
 
@@ -160,26 +160,34 @@ def clean(t):
 
 def ocr(pdf, p, tag):
     base = f'{W}/{tag}-p{p}'
-    subprocess.run(['pdftoppm', '-f', str(p), '-l', str(p), '-r', '300', '-png', pdf, base], check=True)
-    png = [f'{W}/{f}' for f in os.listdir(W) if f.startswith(f'{tag}-p{p}-') and f.endswith('.png')][0]
-    im = Image.open(png).convert('RGB'); w, h = im.size; k = math.sqrt(2.4e6 / (w * h))
-    if k < 1: im = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
-    im.save(png)
-    def gen(n):
-        o = subprocess.run([MTMD, '-m', MODEL, '--mmproj', MMPROJ, '--image', png, '--temp', '0',
-                            '-c', '8192', '--image-max-tokens', '4096', '-n', str(n), '--jinja', '-p', PROMPT],
-                           capture_output=True, timeout=3000)
-        return clean(o.stdout.decode('utf-8', 'replace'))
-    s = gen(2048)
-    if len(s) >= 3800:
-        log('CAP? page', p, len(s)); s = gen(6144) or s
-    blank = False
-    if not s:
-        sd = ImageStat.Stat(Image.open(png).convert('L')).stddev[0]
-        if sd < 8: blank = True
-        else: log('FAILED-EMPTY page', p, 'sd', round(sd, 1)); s = None
-    os.remove(png)
-    return s, blank
+    png = None
+    try:
+        subprocess.run(['pdftoppm', '-f', str(p), '-l', str(p), '-r', '300', '-png', pdf, base],
+                       check=True, timeout=600)
+        png = [f'{W}/{f}' for f in os.listdir(W) if f.startswith(f'{tag}-p{p}-') and f.endswith('.png')][0]
+        im = Image.open(png).convert('RGB'); w, h = im.size; k = math.sqrt(2.4e6 / (w * h))
+        if k < 1: im = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
+        im.save(png)
+        def gen(n):
+            o = subprocess.run([MTMD, '-m', MODEL, '--mmproj', MMPROJ, '--image', png, '--temp', '0',
+                                '-c', '8192', '--image-max-tokens', '4096', '-n', str(n), '--jinja', '-p', PROMPT],
+                               capture_output=True, timeout=1200)
+            return clean(o.stdout.decode('utf-8', 'replace'))
+        s = gen(2048)
+        if len(s) >= 3800:
+            log('CAP? page', p, len(s)); s = gen(6144) or s
+        blank = False
+        if not s:
+            sd = ImageStat.Stat(Image.open(png).convert('L')).stddev[0]
+            if sd < 8: blank = True
+            else: log('FAILED-EMPTY page', p, 'sd', round(sd, 1)); s = None
+        return s, blank
+    finally:
+        # a page that times out or errors must never leave its PNG behind: leaked PNGs
+        # are what fills the runner disk on a long job.
+        for f in glob.glob(f'{W}/{tag}-p{p}-*.png'):
+            try: os.remove(f)
+            except OSError: pass
 
 def push(path, rows, dropped, note=None):
     fn = f'{W}/repo/{path}'
@@ -210,6 +218,14 @@ def push(path, rows, dropped, note=None):
 
 seen, docs = existing_points()
 log('resume index', len(seen), 'points,', len(docs), 'documents')
+def disk_report(tag):
+    try:
+        u = shutil.disk_usage(W)
+        du = subprocess.run(['du', '-sh', W], capture_output=True, text=True).stdout.strip()
+        log(f'DISK {tag} free={u.free/1e9:.1f}G used={u.used/1e9:.1f}G wdir={du}')
+    except Exception as e:
+        log('DISK probe failed', e)
+disk_report('start')
 
 for spec in FLAT:
     jid = spec['id']
@@ -237,6 +253,17 @@ for spec in FLAT:
             s, blank = ocr(pdf, p, jid)
         except Exception as e:
             log('PAGE ERROR', p, type(e).__name__, str(e)[:120]); s, blank = None, False
+            if type(e).__name__ in ('TimeoutExpired', 'ReadTimeout'):
+                dropped.append({'page': p, 'pdf_page': p, 'reason': 'timeout', 'excerpt': ''})
+                done += 1; log(f'page {p} TIMEOUT')
+                if len(rows) + len(dropped) >= SLICE: flush(p)
+        if done % 25 == 0:
+            free = shutil.disk_usage(W).free / 1e9
+            log(f'DISK free={free:.1f}G')
+            if free < 2.0:
+                for f in glob.glob(f'{W}/*.png'): os.remove(f)
+                log('DISK LOW, cleared stray pngs')
+                continue
         if s is None:
             dropped.append({'page': p, 'pdf_page': p, 'reason': 'failed_empty', 'excerpt': ''})
         elif s:
@@ -250,7 +277,14 @@ for spec in FLAT:
         done += 1
         log(f'page {p} {time.time()-t:.0f}s chars={len(s or "")} kept={len(rows)} dropped={len(dropped)}')
         if len(rows) + len(dropped) >= SLICE: flush(p)
+        if done % 25 == 0:
+            free = shutil.disk_usage(W).free / 1e9
+            log(f'DISK free={free:.1f}G')
+            if free < 2.0:
+                for f in glob.glob(f'{W}/*.png'): os.remove(f)
+                log('DISK LOW, cleared stray pngs')
     flush(todo[-1])
+    disk_report(f'after {jid}')
     log(f'DONE {jid} pages={done} {time.time()-t0:.0f}s avg={(time.time()-t0)/max(done,1):.1f}s/page pushed={len(pushed)}')
     for r in rows: seen.add((spec['source_url'], r['page']))
 
