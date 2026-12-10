@@ -11,10 +11,15 @@
 # triggers: code from a fork or a PR branch would then run with that token in scope.
 name: sa-fetch
 on:
-  # TWO FIRES A NIGHT, six hours apart, each with a 345-minute crawl budget.
-  # 345, not 360: GitHub terminates a hosted job at 360 minutes, so a 360-minute
-  # crawl would be killed before its final commit, and the next fire would then find
-  # this one still running and skip.
+  # FOUR FIRES A DAY, six hours apart, each with a 300-minute crawl budget.
+  # 300, not 345, because the four fires have to stay clear of each other. Scheduled
+  # fires here have arrived up to 2h05m late (2026-12-10: the 01:00 fire was created
+  # at 02:51, the 07:00 fire at 09:04), so a fire's delay varies by more than the
+  # 15 minutes a 345-minute run would leave before the next slot. At 300 minutes each
+  # run ends with about an hour to spare before the next fire, and the skip guard
+  # below turns any remaining collision into a skipped fire rather than an overlap.
+  # Never above 345: GitHub terminates a hosted job at 360 minutes, so a longer crawl
+  # would be killed before its final commit.
   # The schedule was briefly every 20 minutes, to get a fresh runner IP after a WAF
   # rejection. That was removed on purpose, not by accident: "Request Rejected" is
   # the gateway saying no, and rotating egress to keep asking after a site has said
@@ -29,7 +34,7 @@ on:
   #      back, the first step skips a scheduled fire when the previous run was still
   #      going at the moment this one was created. Skipped fires do not crawl, do not
   #      touch state, and are not counted as blocked runs.
-  # TWO FIRES A NIGHT, six hours apart, at 8 requests a minute (SA_PACE 7.5, start to start).
+  # FOUR FIRES A DAY, six hours apart, at 8 requests a minute (SA_PACE 7.5, start to start).
   # 2026-12-10: the parent set the target back to 8/min. The 2026-12-09 experiment showed the
   # gateway trips on a roughly nine-minute window, not a document count, and that 14/min banks
   # more inside one window (458 docs in 32 min) - but last night's 13.52/min run ended in a
@@ -37,13 +42,15 @@ on:
   # time window: 120s backoff, retry the same document, and only three consecutive failures for
   # one document (or 35 refusals in a run) end it. See tools/sa/sa_gh.py.
   schedule:
-    - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo
-    - cron: '0 7 * * *'   # 07:00 UTC = 09:00 Cairo, six hours after the first
+    - cron: '0 0 * * *'   # 00:00 UTC = 02:00 Cairo
+    - cron: '0 6 * * *'   # 06:00 UTC = 08:00 Cairo
+    - cron: '0 12 * * *'  # 12:00 UTC = 14:00 Cairo
+    - cron: '0 18 * * *'  # 18:00 UTC = 20:00 Cairo
   workflow_dispatch:
     inputs:
       minutes:
         description: 'Crawl minutes for this run'
-        default: '345'
+        default: '300'
       pace:
         description: 'Seconds between request starts: 7.5 = 8/min (target), 6 = 10/min, 4.3 = 14/min'
         default: '7.5'
@@ -59,7 +66,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 355   # 345-minute budget plus checkout and commit, inside GitHub's 360-minute job ceiling
+    timeout-minutes: 310   # 300-minute budget plus checkout and commit, inside GitHub's 360-minute job ceiling
     steps:
       - name: Skip a scheduled fire when the previous run was still going
         if: github.event_name == 'schedule'
