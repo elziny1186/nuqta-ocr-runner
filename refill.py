@@ -8,8 +8,13 @@ jobs/queue.txt, one run per id, and removes the ids it dispatched from the queue
 Safety: it counts queued jobs as busy, so a job that has been dispatched but has
 not started yet is never dispatched twice; it dispatches at most CAP ids per tick;
 and it only removes a queue line after that dispatch returned success.
+
+The dispatch endpoint returns 500 with an empty body now and then under load
+(observed on 2026-12-10: a run created on the fifth try, HTTP 500 the four times
+before). Those are flakes, not refusals, so every call is retried a few times
+with a short backoff before it is treated as a failure.
 """
-import json, os, subprocess, sys, time, urllib.request
+import json, os, subprocess, sys, time, urllib.error, urllib.request
 
 REPO = os.environ.get('GITHUB_REPOSITORY', 'elziny1186/nuqta-ocr-runner')
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
@@ -19,9 +24,10 @@ WORKFLOW = '.github/workflows/matrix2.yml'
 QUEUE = 'jobs/queue.txt'
 SLICE = os.environ.get('SLICE', '40')
 ACTIVE = {'queued', 'in_progress', 'waiting', 'pending'}
+TRANSIENT = {500, 502, 503, 504}
 
 
-def api(path, method='GET', body=None):
+def _api(path, method='GET', body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request('https://api.github.com' + path, data=data, method=method)
     req.add_header('Authorization', 'Bearer ' + TOKEN)
@@ -33,13 +39,33 @@ def api(path, method='GET', body=None):
         return json.loads(raw) if raw else {}
 
 
+def api(path, method='GET', body=None, attempts=4):
+    """One API call, retried on transient 5xx and connection errors."""
+    last = None
+    for i in range(attempts):
+        try:
+            return _api(path, method, body)
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in TRANSIENT or i == attempts - 1:
+                raise
+            print(f'transient HTTP {e.code} on {method} {path}, retry {i + 1}/{attempts - 1}')
+        except urllib.error.URLError as e:
+            last = e
+            if i == attempts - 1:
+                raise
+            print(f'transient {type(e).__name__} on {method} {path}, retry {i + 1}/{attempts - 1}')
+        time.sleep(5 + 5 * i)
+    raise last
+
+
 def busy():
     n = 0
-    runs = api(f'/repos/{REPO}/actions/runs?per_page=40').get('workflow_runs', [])
+    runs = api(f'/repos/{REPO}/actions/runs?per_page=40', attempts=3).get('workflow_runs', [])
     for run in runs:
         if run.get('path') != WORKFLOW or run.get('status') not in ACTIVE:
             continue
-        jobs = api(f"/repos/{REPO}/actions/runs/{run['id']}/jobs?per_page=100").get('jobs', [])
+        jobs = api(f"/repos/{REPO}/actions/runs/{run['id']}/jobs?per_page=100", attempts=3).get('jobs', [])
         for j in jobs:
             if j.get('name', '').startswith('ocr (') and j.get('status') in ACTIVE:
                 n += 1
@@ -77,7 +103,8 @@ def main():
             continue
         try:
             api(f'/repos/{REPO}/actions/workflows/matrix2.yml/dispatches', 'POST',
-                {'ref': 'main', 'inputs': {'jobs_file': jobs_file, 'jobs_filter': jid, 'slice': SLICE}})
+                {'ref': 'main', 'inputs': {'jobs_file': jobs_file, 'jobs_filter': jid, 'slice': SLICE}},
+                attempts=4)
             print('dispatched', jid, 'from', jobs_file)
             done.append(line)
         except Exception as e:
