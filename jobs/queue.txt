@@ -1,4 +1,3 @@
-memo-46 jobs/memoranda-jobs.json
 memo-47 jobs/memoranda-jobs.json
 memo-48 jobs/memoranda-jobs.json
 memo-49 jobs/memoranda-jobs.json
