@@ -1,0 +1,23 @@
+name: refill
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+permissions:
+  actions: write
+  contents: write
+concurrency:
+  group: refill
+  cancel-in-progress: false
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: dispatch the shortfall
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET: '15'
+          CAP: '3'
+        run: python3 refill.py
