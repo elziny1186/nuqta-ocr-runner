@@ -33,9 +33,9 @@ on:
   # 2026-12-10: the parent set the target back to 8/min. The 2026-12-09 experiment showed the
   # gateway trips on a roughly nine-minute window, not a document count, and that 14/min banks
   # more inside one window (458 docs in 32 min) - but last night's 13.52/min run ended in a
-  # waf_block, so the rate is capped at the 8/min target and a real backoff now runs after the
-  # first rejection (see tools/sa/sa_gh.py: first rejection backs off SA_WAF_BACKOFF seconds,
-  # a second rejection in the same run ends it cleanly instead of grinding into the block).
+  # waf_block, so the rate is capped at the 8/min target and a refusal is treated as a short
+  # time window: 120s backoff, retry the same document, and only three consecutive failures for
+  # one document (or 25 refusals in a run) end it. See tools/sa/sa_gh.py.
   schedule:
     - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo
     - cron: '0 7 * * *'   # 07:00 UTC = 09:00 Cairo, six hours after the first
@@ -132,4 +132,7 @@ jobs:
           SA_PACE: ${{ inputs.pace || '7.5' }}
           # Wait after the FIRST WAF rejection in a run; a second rejection in the same run ends it.
           SA_WAF_BACKOFF: '120'
+          # A refusal that survives three consecutive backoffs for the same document ends the run
+          # (the window is then longer than ~6 minutes). The cap ends a pathological night.
+          SA_WAF_MAX: '25'
         run: python tools/sa/sa_gh.py "${{ inputs.minutes || 345 }}"
