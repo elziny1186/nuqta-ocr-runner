@@ -35,7 +35,7 @@ on:
   # more inside one window (458 docs in 32 min) - but last night's 13.52/min run ended in a
   # waf_block, so the rate is capped at the 8/min target and a refusal is treated as a short
   # time window: 120s backoff, retry the same document, and only three consecutive failures for
-  # one document (or 25 refusals in a run) end it. See tools/sa/sa_gh.py.
+  # one document (or 35 refusals in a run) end it. See tools/sa/sa_gh.py.
   schedule:
     - cron: '0 1 * * *'   # 01:00 UTC = 03:00 Cairo
     - cron: '0 7 * * *'   # 07:00 UTC = 09:00 Cairo, six hours after the first
