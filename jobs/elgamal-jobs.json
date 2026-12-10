@@ -1,0 +1,18 @@
+{
+ "_note": "El-Gamal, one archive.org item (AAskZad-0178753), 300 pages, image-only. Uses the generic 'archive' source: rows say source archive.org and name the item, so provenance is the item itself. Requires runner2 with the archive source (commit a27deab). Priority back of queue: behind memoranda-29..49 and the attia set. Loader target collection lawpersona, dest incoming.",
+ "jobs": [
+  {
+   "id": "elgamal-01",
+   "source": "archive",
+   "persona": "el_gamal",
+   "jur": "eg",
+   "type": "book",
+   "dest": "incoming",
+   "prefix": "elgamal-p1",
+   "item": "AAskZad-0178753",
+   "title": "نظرية الضرورة في القانون الدستوري",
+   "source_url": "https://archive.org/download/AAskZad-0178753/Book%20%D9%86%D8%B8%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B6%D8%B1%D9%88%D8%B1%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%5B0178753%5D%20---%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%20%28%D9%85%D8%A4%D9%84%D9%81%29.pdf",
+   "pages": "1-300"
+  }
+ ]
+}
