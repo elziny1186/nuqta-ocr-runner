@@ -90,6 +90,13 @@ def push(rows, key, a, b):
 t0 = time.time(); total = 0
 for j in mine:
     if time.time() - t0 > budget: log('budget reached'); break
+    claim = f'{W}/repo/{OUT}/{j["key"]}.claim'
+    if os.path.exists(claim):
+        log('skip (claimed by another wave)', j['key']); continue
+    open(claim, 'w').write(str(shard))
+    git('add', f'{OUT}/{j["key"]}.claim'); git('commit', '-q', '-m', f'claim {j["key"]}', check=False)
+    git('pull', '-q', '--rebase', check=False)
+    git('push', '-q', 'origin', 'HEAD:main', check=False)
     have = done.get(j['source_url'], set())
     todo = list(j['pages']) if j['pages'] != 'all' else None
     if todo == []: log('skip (done)', j['key']); continue
