@@ -4,3 +4,4 @@ attia-41 jobs/attia-jobs.json
 attia-42 jobs/attia-jobs.json
 attia-43 jobs/attia-jobs.json
 elgamal-01 jobs/elgamal-jobs.json
+elgamal-02 jobs/elgamal-jobs.json
