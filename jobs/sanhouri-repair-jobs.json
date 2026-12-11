@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "id": "sanhouri-v2-repair",
+   "source": "waseet",
+   "persona": "sanhouri",
+   "type": "book",
+   "title": "الوسيط في شرح القانون المدني - ج2",
+   "item": "9_20250410",
+   "volume": 2,
+   "part": 1,
+   "seq": 2,
+   "source_url": "https://archive.org/download/9_20250410/2-%D9%86%D8%B8%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D9%88%D8%AC%D9%87-%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D8%A8%D8%A7%D8%AA-%D8%A2%D8%AB%D8%A7%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D8%AA%D8%B2%D8%A7%D9%85.pdf",
+   "pages": "671-765",
+   "dest": "incoming",
+   "prefix": "waseet-v02p1"
+  }
+ ]
+}
