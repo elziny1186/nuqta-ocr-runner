@@ -96,23 +96,35 @@ def push(rows, key, a, b):
         git('pull', '-q', '--rebase', check=False); time.sleep(10 * (attempt + 1))
     log('pushed', fn, len(rows))
 
-HB = f'{OUT}/_progress.jsonl'
+# Main, 2026-12-11 22:33: the 14:46Z run could not be watched at all - the heartbeat only
+# reached the code at 18:36Z, after the jobs had checked out their copy - and four and a half
+# hours went by without one line of progress. Three changes: a progress line per page from the
+# very first page, one file per shard so pushes never rebase against each other, and a push at
+# least every 3 minutes even when a single page is slow.
+HB_VERSION = 'RUNNER_HB_V2'
+HB = f'{OUT}/_progress-s{shard}.jsonl'
+_hb_last = [0.0]
 
 
-def heartbeat(key, page, seen, rows_kept):
-    """Main, 2026-12-11 20:37: a run with no commits for two hours looked identical to a run
-    that was OCRing happily, because a page that yields no row leaves no trace. One line per
-    20 pages makes a stall visible within minutes."""
-    line = json.dumps({'shard': shard, 'key': key, 'page': page, 'pages_seen': seen,
-                       'rows_kept': rows_kept, 'minutes': round((time.time() - t0) / 60, 1)},
-                      ensure_ascii=False) + '\n'
+def heartbeat(key, page, seen, rows_kept, note=''):
+    line = json.dumps({'shard': shard, 'nshards': nsh, 'key': key, 'page': page,
+                       'pages_seen': seen, 'rows_kept': rows_kept,
+                       'minutes': round((time.time() - t0) / 60, 1),
+                       'note': note, 'hb': HB_VERSION}, ensure_ascii=False) + '\n'
     path = f'{W}/repo/{HB}'
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'a', encoding='utf-8') as f: f.write(line)
+    except Exception as e:
+        log('heartbeat write err', repr(e)[:100]); return
+    if time.time() - _hb_last[0] < 180: return
+    _hb_last[0] = time.time()
+    try:
         git('add', HB)
-        if git('commit', '-q', '-m', f'progress {key} page {page} shard {shard}', check=False).returncode == 0:
-            git('push', '-q', 'origin', 'HEAD:main', check=False)
+        if git('commit', '-q', '-m', f'progress shard {shard} page {page}', check=False).returncode == 0:
+            for attempt in range(3):
+                if git('push', '-q', 'origin', 'HEAD:main', check=False).returncode == 0: return
+                git('pull', '-q', '--rebase', check=False); time.sleep(5 * (attempt + 1))
     except Exception as e:
         log('heartbeat err', repr(e)[:100])
 
@@ -145,16 +157,24 @@ for j in mine:
     for p in todo:
         if time.time() - t0 > budget: break
         seen += 1
-        if seen % 20 == 0: heartbeat(j['key'], p, seen, total)
+        _ps = time.time()
+        heartbeat(j['key'], p, seen, total, 'start')
         try: s = ocr_page(pdf, p)
-        except Exception as e: log('PAGE ERR', j['key'], p, repr(e)[:120]); dropped.append(p); continue
-        if not s: dropped.append(p); continue
+        except Exception as e:
+            log('PAGE ERR', j['key'], p, repr(e)[:120]); dropped.append(p)
+            heartbeat(j['key'], p, seen, total, 'page_err'); continue
+        if not s:
+            dropped.append(p)
+            heartbeat(j['key'], p, seen, total, 'no_text %.0fs' % (time.time() - _ps)); continue
         ok, why, m = gate(s)
-        if not ok: dropped.append(p); log('gate', j['key'], p, why); continue
+        if not ok:
+            dropped.append(p); log('gate', j['key'], p, why)
+            heartbeat(j['key'], p, seen, total, 'gate %.0fs' % (time.time() - _ps)); continue
         rows.append({'source': j['source'], 'jur': 'eg', 'type': j.get('type') or 'book',
                      'title': j['title'], 'court': j.get('court'), 'source_url': j['source_url'],
                      'page': p, 'ocr': 'nuqta', 'file': os.path.basename(pdf), 'seq': p, 'text': s})
         total += 1
+        heartbeat(j['key'], p, seen, total, 'kept %.0fs' % (time.time() - _ps))
         if len(rows) >= SLICE:
             push(rows, j['key'], a, p); rows = []; a = p + 1
     if rows: push(rows, j['key'], a, todo[-1])
@@ -166,4 +186,14 @@ for j in mine:
         git('push', '-q', 'origin', 'HEAD:main', check=False)
     os.remove(pdf)
     log('doc done', j['key'], 'ocr rows', total, 'elapsed', round((time.time() - t0) / 60, 1), 'min')
+# Main, 2026-12-11 22:33: push the tail of the progress file before the job ends, otherwise the
+# last minutes before a budget stop are exactly the ones nobody can see.
+try:
+    git('add', HB)
+    if git('commit', '-q', '-m', f'progress shard {shard} final', check=False).returncode == 0:
+        for attempt in range(3):
+            if git('push', '-q', 'origin', 'HEAD:main', check=False).returncode == 0: break
+            git('pull', '-q', '--rebase', check=False); time.sleep(5 * (attempt + 1))
+except Exception as e:
+    log('final heartbeat err', repr(e)[:100])
 log('shard', shard, 'finished, rows', total, 'minutes', round((time.time() - t0) / 60, 1))

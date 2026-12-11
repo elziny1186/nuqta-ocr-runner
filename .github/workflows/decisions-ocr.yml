@@ -3,19 +3,68 @@ on:
   push:
     paths: ['trigger/decisions-ocr.json']
   workflow_dispatch:
+    inputs:
+      shards:
+        description: 'number of shards'
+        default: '4'
+      budget:
+        description: 'budget minutes per shard'
+        default: '330'
 concurrency:
   group: decisions-ocr
   cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      nshards: ${{ steps.plan.outputs.nshards }}
+      budget: ${{ steps.plan.outputs.budget }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: refuse a runner that cannot be watched
+        run: python3 preflight.py
+      - name: read the plan
+        id: plan
+        env:
+          IN_SHARDS: ${{ github.event.inputs.shards }}
+          IN_BUDGET: ${{ github.event.inputs.budget }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          nsh = (os.environ.get('IN_SHARDS') or '').strip()
+          bud = (os.environ.get('IN_BUDGET') or '').strip()
+          src = 'workflow input'
+          if not nsh:
+              try:
+                  cfg = json.load(open('trigger/decisions-ocr.json'))
+              except Exception:
+                  cfg = {}
+              nsh = str(cfg.get('shards') or 4)
+              bud = bud or str(cfg.get('budget') or 330)
+              src = 'trigger/decisions-ocr.json'
+          nsh = int(nsh); bud = int(bud or 330)
+          if not 1 <= nsh <= 20:
+              raise SystemExit('refusing %d shards: outside 1..20' % nsh)
+          out = {'matrix': json.dumps(list(range(nsh))), 'nshards': str(nsh), 'budget': str(bud)}
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              for k, v in out.items():
+                  f.write('%s=%s\n' % (k, v))
+          print('plan from', src, '->', nsh, 'shards,', bud, 'minutes each')
+          PY
   ocr:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        shard: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+      - name: refuse a runner that cannot be watched
+        run: python3 preflight.py
       - name: stagger shards
         run: sleep $(( ${{ matrix.shard }} * 90 ))
       - name: system packages
@@ -52,4 +101,4 @@ jobs:
       - name: OCR
         env:
           LAWVEC_PAT: ${{ secrets.LAWVEC_PAT }}
-        run: python3 runner3.py ${{ matrix.shard }} 12 330
+        run: python3 runner3.py ${{ matrix.shard }} ${{ needs.plan.outputs.nshards }} ${{ needs.plan.outputs.budget }}
