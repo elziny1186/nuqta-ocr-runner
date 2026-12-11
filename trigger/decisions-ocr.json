@@ -1,7 +1,7 @@
 {
  "wave": 2,
- "started": "2026-12-11T23:11",
- "note": "main 22:33: 4 shards, queued behind the 12-shard run. Re-pushed at 23:12 so the run checks out runner3.py WITH the resume fix (already-done pages were never subtracted from an explicit page list, which is why eight shards re-OCR complete documents for five hours) and the final-slice label fix.",
- "shards": 4,
+ "started": "2026-12-11T23:41",
+ "note": "main 23:41: the runner repo is public, so Actions minutes are free and unlimited for it; queue 12 shards behind the 4-shard run to measure whether the fixed runner scales. The earlier twelve looked useless only because eight shards were re-reading complete documents.",
+ "shards": 12,
  "budget": 330
 }
