@@ -1,9 +1,3 @@
-attia-27 jobs/attia-jobs.json
-attia-28 jobs/attia-jobs.json
-attia-29 jobs/attia-jobs.json
-attia-30 jobs/attia-jobs.json
-attia-31 jobs/attia-jobs.json
-attia-32 jobs/attia-jobs.json
 attia-33 jobs/attia-jobs.json
 attia-34 jobs/attia-jobs.json
 attia-35 jobs/attia-jobs.json
