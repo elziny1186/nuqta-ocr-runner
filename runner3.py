@@ -153,7 +153,7 @@ for j in mine:
         npages = int(m.group(1)); log('whole book', j['key'], npages, 'pages')
         todo = [p for p in range(1, npages + 1) if p not in have]
         if not todo: log('skip (done)', j['key']); os.remove(pdf); continue
-    rows = []; dropped = []; a = todo[0]; seen = 0
+    rows = []; dropped = []; a = todo[0]; seen = 0; last_p = a - 1
     for p in todo:
         if time.time() - t0 > budget: break
         seen += 1
@@ -174,10 +174,14 @@ for j in mine:
                      'title': j['title'], 'court': j.get('court'), 'source_url': j['source_url'],
                      'page': p, 'ocr': 'nuqta', 'file': os.path.basename(pdf), 'seq': p, 'text': s})
         total += 1
+        last_p = p
         heartbeat(j['key'], p, seen, total, 'kept %.0fs' % (time.time() - _ps))
         if len(rows) >= SLICE:
-            push(rows, j['key'], a, p); rows = []; a = p + 1
-    if rows: push(rows, j['key'], a, todo[-1])
+            push(rows, j['key'], a, p); rows = []; a = p + 1; last_p = p
+    # 2026-12-11 23:12: this used to label the final slice with todo[-1], the last page in the
+    # job list, so a slice cut short by the budget was filed as e.g. p356-961 with 14 rows - a
+    # 600-page range that was never OCRed. The name now ends at the last page actually read.
+    if rows: push(rows, j['key'], a, last_p)
     if dropped:
         with open(f'{W}/repo/{OUT}/{j["key"]}-dropped.json', 'w', encoding='utf-8') as f:
             json.dump(dropped, f)
