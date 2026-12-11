@@ -133,7 +133,14 @@ t0 = time.time(); total = 0
 for j in mine:
     if time.time() - t0 > budget: log('budget reached'); break
     have = done.get(j['source_url'], set())
-    todo = list(j['pages']) if j['pages'] != 'all' else None
+    # 2026-12-11 23:13: THE bug behind eight silent shards. For a doc with an explicit page list,
+    # `have` was never subtracted - only the whole-book branch below filtered by it - so every run
+    # re-OCR'd every doc from its first page. Shard 4 spent 258.9 minutes re-reading 1163534, which
+    # was already complete at 13:27, produced byte-identical rows, and every commit came back
+    # "nothing to commit". Filter here, and say how much was skipped.
+    todo = [p for p in j['pages'] if p not in have] if j['pages'] != 'all' else None
+    if todo is not None and j['pages'] != 'all':
+        log('resume', j['key'], 'skipped', len(j['pages']) - len(todo), 'todo', len(todo))
     if todo == []: log('skip (done)', j['key']); continue
     pdf = f'{W}/{j["key"]}.pdf'
     if not (os.path.exists(pdf) and os.path.getsize(pdf) > 50000):
