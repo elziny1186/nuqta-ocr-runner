@@ -87,6 +87,27 @@ def push(rows, key, a, b):
         git('pull', '-q', '--rebase', check=False); time.sleep(10 * (attempt + 1))
     log('pushed', fn, len(rows))
 
+HB = f'{OUT}/_progress.jsonl'
+
+
+def heartbeat(key, page, seen, rows_kept):
+    """Main, 2026-12-11 20:37: a run with no commits for two hours looked identical to a run
+    that was OCRing happily, because a page that yields no row leaves no trace. One line per
+    20 pages makes a stall visible within minutes."""
+    line = json.dumps({'shard': shard, 'key': key, 'page': page, 'pages_seen': seen,
+                       'rows_kept': rows_kept, 'minutes': round((time.time() - t0) / 60, 1)},
+                      ensure_ascii=False) + '\n'
+    path = f'{W}/repo/{HB}'
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'a', encoding='utf-8') as f: f.write(line)
+        git('add', HB)
+        if git('commit', '-q', '-m', f'progress {key} page {page} shard {shard}', check=False).returncode == 0:
+            git('push', '-q', 'origin', 'HEAD:main', check=False)
+    except Exception as e:
+        log('heartbeat err', repr(e)[:100])
+
+
 t0 = time.time(); total = 0
 for j in mine:
     if time.time() - t0 > budget: log('budget reached'); break
@@ -111,9 +132,11 @@ for j in mine:
         npages = int(m.group(1)); log('whole book', j['key'], npages, 'pages')
         todo = [p for p in range(1, npages + 1) if p not in have]
         if not todo: log('skip (done)', j['key']); os.remove(pdf); continue
-    rows = []; dropped = []; a = todo[0]
+    rows = []; dropped = []; a = todo[0]; seen = 0
     for p in todo:
         if time.time() - t0 > budget: break
+        seen += 1
+        if seen % 20 == 0: heartbeat(j['key'], p, seen, total)
         try: s = ocr_page(pdf, p)
         except Exception as e: log('PAGE ERR', j['key'], p, repr(e)[:120]); dropped.append(p); continue
         if not s: dropped.append(p); continue
