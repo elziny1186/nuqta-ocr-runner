@@ -3,6 +3,9 @@ on:
   push:
     paths: ['trigger/decisions-ocr.json']
   workflow_dispatch:
+concurrency:
+  group: decisions-ocr
+  cancel-in-progress: false
 jobs:
   ocr:
     runs-on: ubuntu-latest

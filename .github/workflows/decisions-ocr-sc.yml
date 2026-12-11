@@ -2,6 +2,9 @@ name: decisions-ocr-statecouncil
 on:
   push:
     paths: ['trigger/decisions-ocr-sc.json']
+concurrency:
+  group: decisions-ocr-sc
+  cancel-in-progress: false
 jobs:
   ocr:
     runs-on: ubuntu-latest
