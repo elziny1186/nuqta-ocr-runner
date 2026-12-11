@@ -70,9 +70,18 @@ def ocr_page(pdf, p):
     im = Image.open(png).convert('RGB'); w, h = im.size; k = math.sqrt(2.4e6 / (w * h))
     if k < 1: im = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
     im.save(png)
-    o = subprocess.run([MTMD, '-m', MODEL, '--mmproj', MMPROJ, '--image', png, '--temp', '0',
-                        '-c', '8192', '--image-max-tokens', '4096', '-n', '2048', '--jinja', '-p', PROMPT],
-                       capture_output=True, timeout=3000)
+    # Main, 2026-12-11 20:50: one degenerate page could hold the OCR call for 50 minutes
+    # (timeout 3000) and a shard looked dead while it waited. 15 minutes is far above the ~90 s a
+    # healthy page takes; a page that exceeds it is recorded as dropped and the doc moves on.
+    try:
+        o = subprocess.run([MTMD, '-m', MODEL, '--mmproj', MMPROJ, '--image', png, '--temp', '0',
+                            '-c', '8192', '--image-max-tokens', '4096', '-n', '2048', '--jinja', '-p', PROMPT],
+                           capture_output=True, timeout=900)
+    except subprocess.TimeoutExpired:
+        log('PAGE TIMEOUT', pdf.split('/')[-1], p)
+        try: os.remove(png)
+        except Exception: pass
+        return None
     os.remove(png)
     return clean(o.stdout.decode('utf-8', 'replace'))
 
