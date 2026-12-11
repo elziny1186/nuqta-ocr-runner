@@ -1,0 +1,10 @@
+name: smoke
+# Diagnostic only: proves whether this repo can create a workflow run at all. No secrets, no data.
+on:
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "smoke ok"
