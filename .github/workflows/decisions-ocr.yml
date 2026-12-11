@@ -13,11 +13,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - name: stagger shards
-        run: sleep $(( ${{ matrix.shard }} * 240 ))
+        run: sleep $(( ${{ matrix.shard }} * 90 ))
       - name: system packages
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils python3-pil cmake
       - name: runner info
@@ -52,4 +52,4 @@ jobs:
       - name: OCR
         env:
           LAWVEC_PAT: ${{ secrets.LAWVEC_PAT }}
-        run: python3 runner3.py ${{ matrix.shard }} 4 300
+        run: python3 runner3.py ${{ matrix.shard }} 12 300
