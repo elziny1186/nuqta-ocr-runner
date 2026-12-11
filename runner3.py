@@ -42,7 +42,8 @@ if not os.path.exists(f'{W}/repo'):
 git('config', 'user.email', 'ocr@actions'); git('config', 'user.name', 'nuqta-decisions')
 git('pull', '-q', '--rebase', check=False)
 
-jobs = json.load(open(f'{W}/repo/jobs/ocrdec_jobs.json'))
+JOBS = os.environ.get('OCRDEC_JOBS', 'jobs/ocrdec_jobs.json')
+jobs = json.load(open(f'{W}/repo/{JOBS}'))
 mine = [j for i, j in enumerate(jobs) if i % nsh == shard]
 done = {}
 os.makedirs(f'{W}/repo/{OUT}', exist_ok=True)
