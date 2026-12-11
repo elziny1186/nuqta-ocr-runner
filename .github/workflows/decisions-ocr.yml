@@ -52,4 +52,4 @@ jobs:
       - name: OCR
         env:
           LAWVEC_PAT: ${{ secrets.LAWVEC_PAT }}
-        run: python3 runner3.py ${{ matrix.shard }} 12 300
+        run: python3 runner3.py ${{ matrix.shard }} 12 330
