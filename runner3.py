@@ -90,8 +90,8 @@ t0 = time.time(); total = 0
 for j in mine:
     if time.time() - t0 > budget: log('budget reached'); break
     have = done.get(j['source_url'], set())
-    todo = [p for p in j['pages'] if p not in have]
-    if not todo: log('skip (done)', j['key']); continue
+    todo = list(j['pages']) if j['pages'] != 'all' else None
+    if todo == []: log('skip (done)', j['key']); continue
     pdf = f'{W}/{j["key"]}.pdf'
     if not (os.path.exists(pdf) and os.path.getsize(pdf) > 50000):
         log('fetch', j['key'], j['pdf_url'][:90])
@@ -103,6 +103,13 @@ for j in mine:
             except Exception: pass
             time.sleep(5); continue
         time.sleep(3)
+    if todo is None:
+        o = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout
+        m = re.search(r'Pages:\s+(\d+)', o)
+        if not m: log('NOPAGES', j['key']); os.remove(pdf); continue
+        npages = int(m.group(1)); log('whole book', j['key'], npages, 'pages')
+        todo = [p for p in range(1, npages + 1) if p not in have]
+        if not todo: log('skip (done)', j['key']); os.remove(pdf); continue
     rows = []; dropped = []; a = todo[0]
     for p in todo:
         if time.time() - t0 > budget: break
