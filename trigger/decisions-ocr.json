@@ -1,7 +1,7 @@
 {
  "wave": 2,
- "started": "2026-12-12T10:06",
- "note": "main 05:39: keep twelve. Next run queued behind the current one at the same 12/330 so the digit repair keeps moving without another dispatch; the scaling measurement is settled at 8.9 pages/min against 2.87 at four.",
+ "started": "2026-12-12T11:20",
+ "note": "chain: one 12-shard run queued ahead of the running one so the digit repair never idles between budgets (main 05:39: keep twelve)",
  "shards": 12,
  "budget": 330
 }
