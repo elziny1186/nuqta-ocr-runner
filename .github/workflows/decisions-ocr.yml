@@ -104,7 +104,6 @@ jobs:
       - name: OCR
         env:
           LAWVEC_PAT: ${{ secrets.LAWVEC_PAT }}
-        env:
           # 2026-12-12: an optional job file, so a handful of named docs can be re-run without
           # dispatching the whole 95-doc list. Defaults to the full list.
           OCRDEC_JOBS: ${{ github.event.inputs.jobs_file || 'jobs/ocrdec_jobs.json' }}
