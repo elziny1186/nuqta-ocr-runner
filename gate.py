@@ -24,10 +24,20 @@ QMARKS = set('\u061f?')
 # in the runner under this stamp, so a page refused by an older rule stays refused until the
 # stamp moves; without the bump a later fix cannot reach the pages it would recover, and the
 # recovered count would silently stay at zero. Bumping makes those pages retryable again.
-GATE_VERSION = '2026-12-12a'
+GATE_VERSION = '2026-12-12b'
 
 TH = dict(arabic_min=0.55, short_max=0.62, repeat_max=0.01,
           diacritic_max=0.05, rare_max=0.05, min_chars=20, qmark_max=0.60)
+
+# Bidi formatting marks are layout, not content: they say how to display a run of text and
+# carry nothing to index. The PDF text layers these books came from are full of them
+# (U+202A to U+202C on pages 290 and 517 of AAskZad-1163519 alone, 137 and 178 of them), so
+# they are stripped before anything measures or stores the text.
+BIDI_MARKS = dict.fromkeys(map(ord, '\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069'))
+
+
+def strip_bidi(text):
+    return text.translate(BIDI_MARKS)
 
 
 def _in(cp, ranges):
@@ -41,6 +51,11 @@ def _allowed(cp):
         return True
     if cp in (0x2018, 0x2019, 0x201C, 0x201D, 0x2013, 0x2014, 0x200C, 0x200D,
               0x200E, 0x200F, 0xFEFF, 0x00A0, 0x060C, 0x061B):
+        return True
+    # 2026-12-12b, main approved 17:39: bullets and middots are a list, not damage. These books
+    # use them as list markers and as the Symbol-font bullet the PDF text layer maps to a
+    # private-use slot, so a page of lists could be refused for having bullets in it.
+    if cp in (0x2022, 0x2023, 0x2043, 0x00B7, 0x25AA, 0x25AB, 0x25CF, 0x25CB):
         return True
     return False
 

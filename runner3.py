@@ -14,7 +14,7 @@ usage: runner3.py SHARD NSHARDS BUDGET_MINUTES
 """
 import os, re, sys, json, time, math, base64, subprocess, urllib.parse
 from PIL import Image
-from gate import gate, gate_legacy, GATE_VERSION
+from gate import gate, strip_bidi, gate_legacy, GATE_VERSION
 import collections
 
 PROMPT = 'اقرأ النص في الصورة كما هو مكتوب.'
@@ -58,7 +58,8 @@ log('shard', shard, 'docs', len(mine), 'pages already done', sum(len(v) for v in
 
 def clean(t):
     t = re.sub(r'(?s) thinking.*?</think>', '', t).replace(' thinking', '').replace('</think>', '').strip()
-    return re.sub(r'^(\s*---+\s*\n)+', '', t).strip()
+    t = re.sub(r'^(\s*---+\s*\n)+', '', t).strip()
+    return strip_bidi(t)   # bidi formatting marks are layout, not content (2026-12-12b)
 
 def ocr_page(pdf, p):
     base = f'{W}/pg'

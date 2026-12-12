@@ -27,7 +27,7 @@ Design notes:
 """
 import os, re, sys, json, time, math, glob, base64, subprocess, shutil, urllib.parse
 from PIL import Image, ImageStat
-from gate import gate
+from gate import gate, strip_bidi
 
 MTMD = 'llama.cpp/build/bin/llama-mtmd-cli'
 MODEL = 'models/nuqta-ocr-0.8b-Q4_K_M.gguf'; MMPROJ = 'models/nuqta-ocr-0.8b-mmproj-f16.gguf'
@@ -156,7 +156,8 @@ def row_for(spec, page, text):
 
 def clean(t):
     t = re.sub(r'(?s) thinking.*?</think>', '', t).replace(' thinking', '').replace('</think>', '').strip()
-    return re.sub(r'^(\s*---+\s*\n)+', '', t).strip()
+    t = re.sub(r'^(\s*---+\s*\n)+', '', t).strip()
+    return strip_bidi(t)   # bidi formatting marks are layout, not content (2026-12-12b)
 
 def ocr(pdf, p, tag):
     base = f'{W}/{tag}-p{p}'

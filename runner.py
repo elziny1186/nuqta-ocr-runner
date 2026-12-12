@@ -18,7 +18,7 @@ Settings: 300 dpi render scaled to 2.4 MP, -c 8192, --image-max-tokens 4096, -n 
 Output rows pushed to a private repo with a token from the LAWVEC_PAT env var (never printed)."""
 import os, re, sys, json, time, math, glob, base64, subprocess, urllib.parse
 from PIL import Image, ImageStat
-from gate import gate
+from gate import gate, strip_bidi
 PDFS = {1: '1-نظرية-اللتزام-بوجه-عام-مصادر-الإلتزام (1).pdf',
         2: '2-نظرية-الإلتزام-بوجه-عام-الإثبات-آثار-الإلتزام.pdf',
         3: '3-نظرية-الإلتزام-بوجه-عام-الأوصاف-،-الحوالة-،-الإنقضاء.pdf'}
@@ -59,7 +59,8 @@ b = min(b, npages); log('pdf pages', npages, 'range', a, b, 'slice', SLICE)
 
 def clean(t):
     t = re.sub(r'(?s) thinking.*?</think>', '', t).replace(' thinking', '').replace('</think>', '').strip()
-    return re.sub(r'^(\s*---+\s*\n)+', '', t).strip()
+    t = re.sub(r'^(\s*---+\s*\n)+', '', t).strip()
+    return strip_bidi(t)   # bidi formatting marks are layout, not content (2026-12-12b)
 
 def ocr(p):
     base = f'{W}/p{p}'
