@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+      # RUNNER-RULES.md section 3: every workflow that starts runner3.py refuses a blind run.
+      - name: refuse a runner that cannot be watched
+        run: python3 preflight.py
       - name: system packages
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils python3-pil cmake
       - name: cache llama.cpp build
