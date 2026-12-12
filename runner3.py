@@ -14,7 +14,8 @@ usage: runner3.py SHARD NSHARDS BUDGET_MINUTES
 """
 import os, re, sys, json, time, math, base64, subprocess, urllib.parse
 from PIL import Image
-from gate import gate
+from gate import gate, gate_legacy, GATE_VERSION
+import collections
 
 PROMPT = 'اقرأ النص في الصورة كما هو مكتوب.'
 MTMD = 'llama.cpp/build/bin/llama-mtmd-cli'
@@ -133,12 +134,24 @@ t0 = time.time(); total = 0
 for j in mine:
     if time.time() - t0 > budget: log('budget reached'); break
     have = done.get(j['source_url'], set())
+    # 2026-12-12: a page the gate refused is settled, not pending. Before this the doc kept
+    # coming back, re-fetching the whole book every run to re-read one page it will always
+    # refuse. The stamp makes the skip reversible: bump GATE_VERSION and the pages return.
+    settled, prev_dropped = set(), []
+    _dp = f'{W}/repo/{OUT}/{j["key"]}-dropped.json'
+    try:
+        _d = json.load(open(_dp, encoding='utf-8'))
+        if isinstance(_d, dict) and _d.get('gate_version') == GATE_VERSION:
+            prev_dropped = [e for e in _d.get('pages', []) if isinstance(e, dict)]
+            settled = {e['page'] for e in prev_dropped if e.get('reason') not in ('page_err', 'no_text')}
+    except Exception:
+        pass
     # 2026-12-11 23:13: THE bug behind eight silent shards. For a doc with an explicit page list,
     # `have` was never subtracted - only the whole-book branch below filtered by it - so every run
     # re-OCR'd every doc from its first page. Shard 4 spent 258.9 minutes re-reading 1163534, which
     # was already complete at 13:27, produced byte-identical rows, and every commit came back
     # "nothing to commit". Filter here, and say how much was skipped.
-    todo = [p for p in j['pages'] if p not in have] if j['pages'] != 'all' else None
+    todo = [p for p in j['pages'] if p not in have and p not in settled] if j['pages'] != 'all' else None
     if todo is not None and j['pages'] != 'all':
         log('resume', j['key'], 'skipped', len(j['pages']) - len(todo), 'todo', len(todo))
     if todo == []: log('skip (done)', j['key']); continue
@@ -158,7 +171,7 @@ for j in mine:
         m = re.search(r'Pages:\s+(\d+)', o)
         if not m: log('NOPAGES', j['key']); os.remove(pdf); continue
         npages = int(m.group(1)); log('whole book', j['key'], npages, 'pages')
-        todo = [p for p in range(1, npages + 1) if p not in have]
+        todo = [p for p in range(1, npages + 1) if p not in have and p not in settled]
         if not todo: log('skip (done)', j['key']); os.remove(pdf); continue
     rows = []; dropped = []; a = todo[0]; seen = 0; last_p = a - 1
     for p in todo:
@@ -168,15 +181,21 @@ for j in mine:
         heartbeat(j['key'], p, seen, total, 'start')
         try: s = ocr_page(pdf, p)
         except Exception as e:
-            log('PAGE ERR', j['key'], p, repr(e)[:120]); dropped.append(p)
+            log('PAGE ERR', j['key'], p, repr(e)[:120]); dropped.append({'page': p, 'reason': 'page_err', 'detail': repr(e)[:200]})
             heartbeat(j['key'], p, seen, total, 'page_err'); continue
         if not s:
-            dropped.append(p)
+            dropped.append({'page': p, 'reason': 'no_text'})
             heartbeat(j['key'], p, seen, total, 'no_text %.0fs' % (time.time() - _ps)); continue
         ok, why, m = gate(s)
         if not ok:
-            dropped.append(p); log('gate', j['key'], p, why)
+            dropped.append({'page': p, 'reason': why,
+                            'metrics': {k: round(v, 4) for k, v in m.items() if isinstance(v, float)},
+                            'text': s[:4000]})
+            log('gate', j['key'], p, why, 'ar=%.3f orphan=%.3f rare=%.3f' % (m['arabic_ratio'], m['diacritic_ratio'], m['rare_ratio']))
             heartbeat(j['key'], p, seen, total, 'gate %.0fs' % (time.time() - _ps)); continue
+        if not gate_legacy(s)[0]:
+            log('recovered', j['key'], p, 'old reason', gate_legacy(s)[1],
+                'ar=%.3f orphan=%.3f' % (m['arabic_ratio'], m['diacritic_ratio']))
         rows.append({'source': j['source'], 'jur': 'eg', 'type': j.get('type') or 'book',
                      'title': j['title'], 'court': j.get('court'), 'source_url': j['source_url'],
                      'page': p, 'ocr': 'nuqta', 'file': os.path.basename(pdf), 'seq': p, 'text': s})
@@ -190,13 +209,18 @@ for j in mine:
     # 600-page range that was never OCRed. The name now ends at the last page actually read.
     if rows: push(rows, j['key'], a, last_p)
     if dropped:
+        keep = {d['page'] for d in dropped}
+        merged = [e for e in prev_dropped if e.get('page') not in keep] + dropped
         with open(f'{W}/repo/{OUT}/{j["key"]}-dropped.json', 'w', encoding='utf-8') as f:
-            json.dump(dropped, f)
+            json.dump({'gate_version': GATE_VERSION, 'key': j['key'], 'pages': merged}, f, ensure_ascii=False)
         git('add', f'{OUT}/{j["key"]}-dropped.json')
         git('commit', '-q', '-m', f'{j["key"]} dropped pages ({len(dropped)})', check=False)
         git('push', '-q', 'origin', 'HEAD:main', check=False)
     os.remove(pdf)
-    log('doc done', j['key'], 'ocr rows', total, 'elapsed', round((time.time() - t0) / 60, 1), 'min')
+    _tally = dict(collections.Counter(d['reason'] for d in dropped)) if dropped else {}
+    log('doc done', j['key'], 'ocr rows', total,
+        ('refused %d %s' % (len(dropped), _tally)) if dropped else 'refused 0',
+        'elapsed', round((time.time() - t0) / 60, 1), 'min')
 # Main, 2026-12-11 22:33: push the tail of the progress file before the job ends, otherwise the
 # last minutes before a budget stop are exactly the ones nobody can see.
 try:

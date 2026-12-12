@@ -10,6 +10,9 @@ on:
       budget:
         description: 'budget minutes per shard'
         default: '330'
+      jobs_file:
+        description: 'job file in the data repo (default the full ocrdec list)'
+        default: 'jobs/ocrdec_jobs.json'
 concurrency:
   group: decisions-ocr
   cancel-in-progress: false
@@ -101,4 +104,8 @@ jobs:
       - name: OCR
         env:
           LAWVEC_PAT: ${{ secrets.LAWVEC_PAT }}
+        env:
+          # 2026-12-12: an optional job file, so a handful of named docs can be re-run without
+          # dispatching the whole 95-doc list. Defaults to the full list.
+          OCRDEC_JOBS: ${{ github.event.inputs.jobs_file || 'jobs/ocrdec_jobs.json' }}
         run: python3 runner3.py ${{ matrix.shard }} ${{ needs.plan.outputs.nshards }} ${{ needs.plan.outputs.budget }}
