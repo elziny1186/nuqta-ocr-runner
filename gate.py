@@ -19,8 +19,11 @@ DIACRITIC_RANGES = ((0x064B, 0x0652), (0x0670, 0x0670), (0x06D6, 0x06ED))
 IGNORE_REPEAT = set(' .-\u0640\u061f?!0123456789\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669')
 QMARKS = set('\u061f?')
 
-# Bump when the rules or the measurements change: pages the runner settled as refused under an
-# older stamp become retryable again, so a later fix cannot be blocked by an earlier refusal.
+# THE RULE: every change to this file's rules bumps GATE_VERSION, a threshold move as much as a
+# comparison fix, and a bump is part of the change, not a follow-up. A refused page is settled
+# in the runner under this stamp, so a page refused by an older rule stays refused until the
+# stamp moves; without the bump a later fix cannot reach the pages it would recover, and the
+# recovered count would silently stay at zero. Bumping makes those pages retryable again.
 GATE_VERSION = '2026-12-12a'
 
 TH = dict(arabic_min=0.55, short_max=0.62, repeat_max=0.01,
