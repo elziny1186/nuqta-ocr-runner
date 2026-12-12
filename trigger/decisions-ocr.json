@@ -1,7 +1,7 @@
 {
  "wave": 2,
- "started": "2026-12-11T23:41",
- "note": "main 23:41: the runner repo is public, so Actions minutes are free and unlimited for it; queue 12 shards behind the 4-shard run to measure whether the fixed runner scales. The earlier twelve looked useless only because eight shards were re-reading complete documents.",
+ "started": "2026-12-12T10:06",
+ "note": "main 05:39: keep twelve. Next run queued behind the current one at the same 12/330 so the digit repair keeps moving without another dispatch; the scaling measurement is settled at 8.9 pages/min against 2.87 at four.",
  "shards": 12,
  "budget": 330
 }
